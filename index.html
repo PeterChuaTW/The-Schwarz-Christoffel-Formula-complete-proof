@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schwarz–Christoffel Formula — Stage 2: Full Proof</title>
+<title>Schwarz–Christoffel Formula — Complete Proof</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
@@ -37,29 +37,60 @@ footer{margin-top:50px;color:var(--mut);font-size:14px;border-top:1px solid #e5e
 
 <header>
 <h1>The Schwarz–Christoffel Formula</h1>
-<div class="sub">Stage 2: Argument cancellation, reflection, and removable singularities — complete proof</div>
+<div class="sub">Complete rigorous proof (Stages 0–3), behaviour at infinity, and the rectangle example — Complex Analysis final project, Group B</div>
 </header>
 
-<nav><a href="#setup">Setup</a><a href="#s21">Step 2.1</a><a href="#s22">Step 2.2</a><a href="#s23">Step 2.3</a><a href="#overview">Overview</a><a href="#faq">FAQ</a></nav>
+<nav><a href="#thm">Theorem</a><a href="#st0">Stage 0</a><a href="#st1">Stage 1</a><a href="#st2">Stage 2</a><a href="#st3">Stage 3</a><a href="#ex">Example</a><a href="#overview">Overview</a><a href="#faq">FAQ</a><a href="#refs">References</a></nav>
 
-<h2 id="setup">0. Setting and inputs</h2>
-<p>Let $\mathbb H=\{z:\operatorname{Im}z>0\}$ and let $P$ be a bounded simple polygon with vertices $w_1,\dots,w_n$ in counterclockwise order and interior angles $\pi\alpha_j$ ($0\lt \alpha_j\lt 2$, $\sum_{j=1}^n\alpha_j=n-2$). Let $F:\mathbb H\to P$ be a biholomorphism with continuous boundary extension satisfying
-$$F(x_j)=w_j\ (1\le j\le n-1),\qquad F(\infty)=w_n,\qquad x_1\lt \dots\lt x_{n-1}.$$
-Put $x_0=-\infty$, $x_n=+\infty$, $I_j=(x_{j-1},x_j)$ for $1\le j\le n$, and let $E_j$ be the side of $P$ with endpoints $w_{j-1},w_j$ (with $w_0:=w_n$). Then $F(I_j)=E_j$. The boundary of $P$ is traversed counterclockwise as $x$ runs over $\mathbb R$ from $-\infty$ to $+\infty$.</p>
+<h2 id="thm">Main theorem and permitted inputs</h2>
+<p>Let $\mathbb H=\{z\in\mathbb C:\operatorname{Im}z>0\}$.</p>
+<div class="box ok"><b>Theorem 1 (Schwarz–Christoffel formula).</b> Let $P\subset\mathbb C$ be the interior of a bounded simple polygon (a bounded Jordan domain whose boundary is a non-self-intersecting closed polygonal curve). List its vertices $w_1,w_2,\dots,w_n$ in counterclockwise order, with interior angles $\pi\alpha_j$, where $0\lt \alpha_j\lt 2$ and $\sum_{j=1}^n\alpha_j=n-2$. Suppose $F:\mathbb H\to P$ is a biholomorphism whose continuous boundary extension is normalized so that
+$$F(x_j)=w_j\ (j=1,\dots,n-1),\qquad F(\infty)=w_n,\qquad x_1\lt x_2\lt\dots\lt x_{n-1}\ \text{real (the prevertices).}$$
+Then for any fixed $z_0\in\mathbb H$ there are constants $A,C\in\mathbb C$ with $C\ne0$ such that
+$$F(z)=A+C\int_{z_0}^{z}\prod_{j=1}^{n-1}(\zeta-x_j)^{\alpha_j-1}\,d\zeta,\qquad z\in\mathbb H.$$
+Here $A=F(z_0)$, the path of integration lies in $\mathbb H$ (the value is path-independent), and every power uses the holomorphic branch on $\mathbb H$: $u^{\beta}:=\exp\!\big(\beta(\ln|u|+i\arg u)\big)$, $0\lt \arg u\lt \pi$.</div>
 
 <p><b>Branch convention.</b> For $u\in\mathbb C\setminus\{0\}$ with $0\le \arg u\le\pi$ we set $u^{\beta}=\exp(\beta(\ln|u|+i\arg u))$. For $z\in\mathbb H$ we have $0\lt \arg(z-x_k)\lt \pi$, so every $(z-x_k)^{\beta}$ is holomorphic and nonvanishing on $\mathbb H$, and $[(z-x_k)^{\beta}]^{-1}=(z-x_k)^{-\beta}$.</p>
 
-<div class="box"><b>Input from Stage 1 (corner lemma).</b> For each finite prevertex $x_j$ there are $\delta_j>0$ and a holomorphic, nowhere-zero function $h_j$ on the disc $D_{\delta_j}(x_j)$ such that
-$$F'(z)=(z-x_j)^{\alpha_j-1}\,h_j(z)\qquad\text{for } z\in D_{\delta_j}(x_j)\cap\mathbb H.$$
-This is <em>local</em>: only the factor of $x_j$ shows up, and the influence of the other prevertices is smooth and nonzero, so it hides inside $h_j$.</div>
+<p><b>Notation.</b> Put $x_0=-\infty$, $x_n=+\infty$, $I_j=(x_{j-1},x_j)$ for $1\le j\le n$, and let $E_j$ be the open side of $P$ with endpoints $w_{j-1},w_j$ (with $w_0:=w_n$). Then $F(I_j)=E_j$, and $\partial P$ is traversed counterclockwise as $x$ runs over $\mathbb R$ from $-\infty$ to $+\infty$. Let $e^{i\theta_j}$ be the unit direction vector of $E_j$ in this orientation.</p>
 
+<p><b>Quoted results (permitted inputs).</b> The Riemann Mapping Theorem, the Carathéodory boundary extension theorem, the Schwarz reflection principle, Riemann's removable singularity theorem, and Liouville's theorem.</p>
+
+<h2 id="st0">Stage 0 — Existence and normalization</h2>
+<div class="proof">
+<p><b>Riemann mapping.</b> $P$ is a simply connected proper open subset of $\mathbb C$, so there is a biholomorphism $\tilde F_0:\mathbb H\to P$.</p>
+<p><b>Carathéodory.</b> Because $P$ is a Jordan domain, $\tilde F_0$ extends uniquely to a homeomorphism $\mathbb H\cup\mathbb R\cup\{\infty\}\to\overline P$, preserving the boundary orientation: traversing $\mathbb R$ from $-\infty$ to $+\infty$ corresponds to traversing $\partial P$ counterclockwise.</p>
+<p><b>Normalization by $\operatorname{Aut}(\mathbb H)$.</b> Let $p_n=\tilde F_0^{-1}(w_n)\in\mathbb R\cup\{\infty\}$. If $p_n\ne\infty$, put $T(z)=p_n-1/z$. Since $\operatorname{Im}(-1/z)=\operatorname{Im}z/|z|^2>0$, $T\in\operatorname{Aut}(\mathbb H)$; it satisfies $T(\infty)=p_n$ and preserves orientation of $\mathbb R$. Then $F:=\tilde F_0\circ T$ satisfies $F(\infty)=w_n$, and the real points $x_1\lt\dots\lt x_{n-1}$ in order map to $w_1,\dots,w_{n-1}$. (If $p_n=\infty$ take $F=\tilde F_0$.) Thus the hypotheses of Theorem 1 can always be met.</p>
+</div>
+<div class="box warn"><b>Remark (local corner model).</b> A right-angle corner ($\alpha=1/2$) contributes a factor $(z-x)^{-1/2}$ to $F'$. For instance $F(z)=\sqrt z=\sqrt r\,e^{i\varphi/2}$ ($0\lt \varphi\lt \pi$) maps $\mathbb H$ onto the first quadrant, with $F'(z)=\tfrac12 z^{-1/2}$. The first quadrant is unbounded, so this is only a <em>local</em> corner model, not an instance of the bounded-polygon theorem.</div>
+
+<h2 id="st1">Stage 1 — Local corner straightening</h2>
+<div class="box"><b>Lemma 1 (local behaviour at a finite prevertex).</b> For each finite prevertex $x_j$ ($1\le j\le n-1$) there are $\delta_j>0$ and a holomorphic, nowhere-zero function $h_j$ on the full disc $D_{\delta_j}(x_j)=\{|z-x_j|\lt \delta_j\}$ such that
+$$F'(z)=(z-x_j)^{\alpha_j-1}\,h_j(z)\qquad\text{for all } z\in D^+_{\delta_j}(x_j):=D_{\delta_j}(x_j)\cap\mathbb H.$$
+This is <em>local</em>: only the factor of $x_j$ shows up, and the influence of the other prevertices is smooth and nonzero, so it hides inside $h_j$.</div>
+<div class="proof">
+<p><b>Proof.</b> <em>(1) Geometry at $w_j$.</em> Traversing $\partial P$ counterclockwise turns left by the exterior angle $\pi(1-\alpha_j)$ at $w_j$, so $\theta_{j+1}\equiv\theta_j+\pi(1-\alpha_j)\pmod{2\pi}$. The incoming edge $E_j$, seen backwards from $w_j$, has direction $-e^{i\theta_j}=e^{i(\theta_{j+1}+\pi\alpha_j)}$. Since $P$ is a simple polygon there is $\rho>0$ such that $P\cap D(w_j,\rho)$ is the open sector
+$$S_j=\{w_j+re^{i(\theta_{j+1}+\phi)}:0\lt r\lt \rho,\ 0\lt \phi\lt \pi\alpha_j\}.$$
+(Even for a concave vertex $1\lt \alpha_j\lt 2$ we have $\pi\alpha_j\lt 2\pi$, so $\phi$ is single-valued on $S_j$.) By continuity of $F$ at $x_j$ choose $\delta_j>0$ with $F(D^+_{\delta_j}(x_j))\subset S_j$.</p>
+<p><em>(2) Straightening map.</em> On $D^+_{\delta_j}(x_j)$ define
+$$\psi_j(z):=\Big(e^{-i\theta_{j+1}}\big(F(z)-w_j\big)\Big)^{1/\alpha_j}=r(z)^{1/\alpha_j}e^{i\phi(z)/\alpha_j},$$
+where $F(z)-w_j=r(z)e^{i(\theta_{j+1}+\phi(z))}$ with $0\lt \phi(z)\lt \pi\alpha_j$. Then $\psi_j$ is holomorphic, and $0\lt \phi/\alpha_j\lt \pi$, so $\psi_j$ maps $D^+_{\delta_j}(x_j)$ into $\mathbb H$. It extends continuously to $(x_j-\delta_j,x_j+\delta_j)$ and is real there: $\psi_j(x_j)=0$; on $(x_j,x_j+\delta_j)$ the point $F(x)$ lies on $E_{j+1}$ ($\phi=0$) so $\psi_j(x)\gt 0$; on $(x_j-\delta_j,x_j)$ the point $F(x)$ lies on $E_j$ ($\phi=\pi\alpha_j$) so $\psi_j(x)\lt 0$.</p>
+<p><em>(3) Reflection and injectivity.</em> By the Schwarz reflection principle, $\psi_j(z):=\overline{\psi_j(\bar z)}$ for $\operatorname{Im}z\lt 0$ extends $\psi_j$ holomorphically to the full disc $D_{\delta_j}(x_j)$. It maps $D^+$ injectively into $\mathbb H$ ($F$ is injective and $w\mapsto w^{1/\alpha_j}$ is injective on the sector), the real interval injectively into $\mathbb R$, and, by reflection, $D^-$ injectively into the lower half-plane. Since $\mathbb H$, $\mathbb R$ and the lower half-plane are pairwise disjoint, $\psi_j$ is injective and holomorphic on $D_{\delta_j}(x_j)$. Hence $\psi_j'(x_j)\ne0$; as $\psi_j$ is real and increasing along the real axis, $\psi_j'(x_j)\gt 0$.</p>
+<p><em>(4) Factor out $z-x_j$.</em> Write $\psi_j(z)=(z-x_j)\kappa_j(z)$ with $\kappa_j$ holomorphic and $\kappa_j(x_j)=\psi_j'(x_j)\gt 0$. Shrinking $\delta_j$ we may assume $\operatorname{Re}\kappa_j\gt 0$ on the disc, so the principal power $\kappa_j^{\alpha_j}$ is holomorphic and nonvanishing there. On $D^+$ we have $\arg\psi_j\in(0,\pi)$ and $\arg\psi_j\equiv\arg(z-x_j)+\arg\kappa_j \pmod{2\pi}$ with $\arg(z-x_j)\in(0,\pi)$, $|\arg\kappa_j|\lt \pi/2$; the sum lies in $(-\pi/2,3\pi/2)$, so the congruence is an equality. Therefore
+$$e^{-i\theta_{j+1}}\big(F(z)-w_j\big)=\psi_j(z)^{\alpha_j}=(z-x_j)^{\alpha_j}\,\kappa_j(z)^{\alpha_j},\qquad z\in D^+_{\delta_j}(x_j).$$</p>
+<p><em>(5) Differentiate.</em> $F'(z)=e^{i\theta_{j+1}}\alpha_j\big[(z-x_j)^{\alpha_j-1}\kappa_j^{\alpha_j}+(z-x_j)^{\alpha_j}\kappa_j^{\alpha_j-1}\kappa_j'\big]=(z-x_j)^{\alpha_j-1}h_j(z)$ with
+$$h_j(z):=e^{i\theta_{j+1}}\alpha_j\,\kappa_j(z)^{\alpha_j-1}\big[\kappa_j(z)+(z-x_j)\kappa_j'(z)\big],$$
+which is holomorphic on $D_{\delta_j}(x_j)$ and satisfies $h_j(x_j)=e^{i\theta_{j+1}}\alpha_j\,\kappa_j(x_j)^{\alpha_j}\ne0$. Shrinking $\delta_j$ once more makes $h_j$ nowhere zero on the disc. <span class="qed">∎</span></p>
+</div>
+
+<h2 id="st2">Stage 2 — Argument cancellation, reflection, removable singularities</h2>
 <div class="box ok"><b>Goal of Stage 2.</b> Define
 $$G(z)=F'(z)\prod_{k=1}^{n-1}(z-x_k)^{1-\alpha_k},\qquad z\in\mathbb H.$$
 Show that there is $\theta_n\in\mathbb R$ such that $\tilde G:=e^{-i\theta_n}G$ extends to an <b>entire function</b>. (Stage 3 then shows $\tilde G$ is bounded, so Liouville gives $\tilde G\equiv$ const, i.e. $F'=C\prod_{j}(z-x_j)^{\alpha_j-1}$.)</div>
 
-<p><b>Why this $G$?</b> By the definition, $F'(z)=G(z)\prod_k(z-x_k)^{\alpha_k-1}$ for every $G$, so the Schwarz–Christoffel derivative formula holds <em>if and only if</em> $G$ is constant. The factors $(z-x_k)^{1-\alpha_k}$ are chosen to cancel the singular powers in the corner lemma and, as Step 2.2 shows, to cancel the jumps of $\arg F'$ along $\mathbb R$.</p>
+<p><b>Why this $G$?</b> By definition, $F'(z)=G(z)\prod_k(z-x_k)^{\alpha_k-1}$, so the Schwarz–Christoffel derivative formula holds <em>if and only if</em> $G$ is constant. The factors $(z-x_k)^{1-\alpha_k}$ are chosen to cancel the singular powers in Lemma 1 and, as Step 2.2 shows, to cancel the jumps of $\arg F'$ along $\mathbb R$.</p>
 
-<h2 id="s21">1. Step 2.1 — The boundary derivative on each interval</h2>
+<h2 id="s21">Step 2.1 — The boundary derivative on each interval</h2>
 <div class="box"><b>Claim 2.1.</b> For each $j$ there is $\theta_j\in\mathbb R$ such that $F'(x)=|F'(x)|\,e^{i\theta_j}$ and $|F'(x)|>0$ for all $x\in I_j$. Here $e^{i\theta_j}$ is the unit direction vector of the side $E_j$ in the counterclockwise orientation.</div>
 <div class="proof">
 <p><b>Proof.</b> Let $e^{i\theta_j}=(w_j-w_{j-1})/|w_j-w_{j-1}|$ and define
@@ -74,7 +105,7 @@ Then $F_j$ maps $I_j$ strictly increasingly onto $(0,|w_j-w_{j-1}|)\subset\mathb
 $$\theta_{j+1}\equiv\theta_j+\pi(1-\alpha_j)\pmod{2\pi},\qquad 1\le j\le n-1.\tag{2.1}$$
 (For a convex corner $\alpha_j\lt 1$ the turn is left; for a concave one $\alpha_j>1$ the angle $\pi(1-\alpha_j)$ is negative, i.e. a right turn. The formula covers both.)</p>
 
-<h2 id="s22">2. Step 2.2 — Construction of $G$ and cancellation of the jumps</h2>
+<h2 id="s22">Step 2.2 — Construction of $G$ and cancellation of the jumps</h2>
 <div class="box"><b>Claim 2.2.</b> For $x\in I_j$ (with $G$ extended continuously to the real axis),
 $$G(x)=\Big(|F'(x)|\prod_{k=1}^{n-1}|x-x_k|^{1-\alpha_k}\Big)\,e^{i\varphi_j},\qquad \varphi_j=\theta_j+\pi\sum_{k=j}^{n-1}(1-\alpha_k),$$
 where the sum is empty (equal to $0$) when $j=n$. Moreover $e^{i\varphi_j}=e^{i\theta_n}$ for every $j$.</div>
@@ -107,7 +138,7 @@ The factor $e^{-i\theta_n}$ only rotates the common direction onto the positive 
 <figcaption class="sub" style="text-align:center;font-size:14px">Rectangle ($n=4$, every $\alpha_j=\tfrac12$): blue = $\theta_j$ rises by $\pi/2$ at each prevertex; orange = the factor contribution falls by $\pi/2$; their sum (green) is constant $=\theta_4=3\pi/2$ (taking $\theta_1=0$).</figcaption>
 </figure>
 
-<h2 id="s23">3. Step 2.3 — Global reflection and removal of the prevertices</h2>
+<h2 id="s23">Step 2.3 — Global reflection and removal of the prevertices</h2>
 
 <h3>(a) Reflection across the real axis</h3>
 <p>By Claim 2.2, $\tilde G$ is continuous up to each $I_j$ (because $F'$ is, by Step 2.1) and takes strictly positive real values on $\mathbb R\setminus\{x_1,\dots,x_{n-1}\}$. Apply the Schwarz reflection principle across each open interval $I_1,\dots,I_n$: $\tilde G$ extends holomorphically across $I_j$ by $\tilde G(z)=\overline{\tilde G(\bar z)}$ for $\operatorname{Im}z\lt 0$. These extensions agree on the lower half-plane, so we obtain one single-valued holomorphic function on
@@ -145,15 +176,74 @@ The right-hand side is holomorphic on the whole disc $D_{\rho_j}(x_j)$ (shrinkin
 
 <p><b>Order matters.</b> Reflection must come first: only after reflection is $\tilde G$ defined on a full punctured disc around $x_j$, so that "bounded on a punctured disc" makes sense and Riemann's theorem applies.</p>
 
-<h2 id="overview">4. Overview of the chain of ideas</h2>
+
+<h2 id="st3">Stage 3 — Behaviour at infinity, Liouville, integration</h2>
+
+<h3>Step 3.1 — The coordinate change $u=-1/z$</h3>
+<p>To examine $F$ near $\infty$ introduce $u=T(z)=-\dfrac1z$, i.e. $z=-\dfrac1u$. This belongs to $\operatorname{Aut}(\mathbb H)$: for $z=x+iy$ with $y>0$,
+$$\operatorname{Im}u=\operatorname{Im}\Big(\frac{-x+iy}{x^2+y^2}\Big)=\frac{y}{x^2+y^2}>0$$
+(omitting the minus sign would map $\mathbb H$ to the lower half-plane). Moreover $T(\infty)=0$ and $T$ preserves the orientation of $\mathbb R$ since $\dfrac{du}{dx}=\dfrac1{x^2}>0$. Define the biholomorphism $\tilde F:\mathbb H\to P$, $\tilde F(u):=F(-1/u)$. Its boundary extension sends the finite point $u=0$ to $w_n=F(\infty)$, a vertex of interior angle $\pi\alpha_n$.</p>
+
+<h3>Step 3.2 — Decay of $F'(z)$ as $z\to\infty$</h3>
+<p>Apply Lemma 1 to $\tilde F$ at $u=0$: there are $\delta_0\gt 0$ and a holomorphic, nowhere-zero $h_\infty$ on $D_{\delta_0}(0)$ with
+$$\tilde F'(u)=u^{\alpha_n-1}h_\infty(u),\qquad u\in D^+_{\delta_0}(0).$$
+Let $M_1:=\max_{|u|\le\delta_0/2}|h_\infty(u)|\lt \infty$. Since $|u^{\alpha_n-1}|=|u|^{\alpha_n-1}$,
+$$|\tilde F'(u)|\le M_1|u|^{\alpha_n-1}\qquad(u\in\mathbb H,\ 0\lt |u|\le\delta_0/2).$$
+By the chain rule $\tilde F'(u)=F'(-1/u)\cdot u^{-2}$, i.e. $F'(z)=\dfrac1{z^2}\,\tilde F'\!\big(-\tfrac1z\big)$. Put $R_1:=2/\delta_0$. For $z\in\mathbb H$ with $|z|\ge R_1$ we have $|u|=1/|z|\le\delta_0/2$, hence
+$$|F'(z)|=\frac1{|z|^2}\Big|\tilde F'\big(-\tfrac1z\big)\Big|\le\frac{M_1}{|z|^2}\Big(\frac1{|z|}\Big)^{\alpha_n-1}=M_1|z|^{-1-\alpha_n}.$$
+
+<h3>Step 3.3 — Exponent cancellation and global boundedness of $\tilde G$</h3>
+<p>Using $\sum_{j=1}^n\alpha_j=n-2$, the exponents in the product defining $G$ add up to
+$$\sum_{j=1}^{n-1}(1-\alpha_j)=(n-1)-(n-2-\alpha_n)=1+\alpha_n.$$
+Choose $R:=\max\{R_1,\,2\max_{1\le j\le n-1}|x_j|\}\gt 0$. For $|z|\ge R$ the triangle and reverse triangle inequalities give $\tfrac12|z|\le|z-x_j|\le\tfrac32|z|$ $(j=1,\dots,n-1)$. With $K_j:=\max\{(3/2)^{1-\alpha_j},(1/2)^{1-\alpha_j}\}$, which handles convex ($1-\alpha_j\ge0$) and concave ($1-\alpha_j\lt 0$) corners uniformly, we get $|z-x_j|^{1-\alpha_j}\le K_j|z|^{1-\alpha_j}$. Multiplying by the bound for $|F'|$: for $z\in\mathbb H$, $|z|\ge R$,
+$$|\tilde G(z)|=|F'(z)|\prod_{j=1}^{n-1}|z-x_j|^{1-\alpha_j}\le M_1|z|^{-1-\alpha_n}\Big(\prod_{j=1}^{n-1}K_j\Big)|z|^{1+\alpha_n}=M_1\prod_{j=1}^{n-1}K_j=:M.$$
+Now extend the bound to all of $\mathbb C$:</p>
+<ul>
+<li>for $z\in\mathbb R$ with $|z|\ge R$, continuity of the entire function $\tilde G$ gives $|\tilde G(z)|\le M$;</li>
+<li>for $z$ in the lower half-plane with $|z|\ge R$, reflection gives $|\tilde G(z)|=|\tilde G(\bar z)|\le M$;</li>
+<li>on the compact disc $|z|\le R$, continuity gives $M_0:=\max_{|z|\le R}|\tilde G(z)|\lt \infty$.</li>
+</ul>
+<p>Hence $|\tilde G(z)|\le\max\{M,M_0\}$ on $\mathbb C$: $\tilde G$ is a bounded entire function.</p>
+
+<h3>Step 3.4 — Liouville and integration</h3>
+<p>By Liouville's theorem $\tilde G$ is constant, so $G=e^{i\theta_n}\tilde G\equiv C$ for some $C\in\mathbb C$. Evaluating at any $z\in\mathbb H$: $F'(z)\ne0$ (as $F$ is biholomorphic) and $(z-x_j)^{1-\alpha_j}\ne0$ for each $j$, so $C\ne0$. Thus
+$$F'(z)=C\prod_{j=1}^{n-1}(z-x_j)^{\alpha_j-1},\qquad z\in\mathbb H.$$
+Because $\mathbb H$ is simply connected, integrating from a fixed $z_0\in\mathbb H$ along any piecewise smooth path in $\mathbb H$ is path-independent and gives
+$$F(z)=F(z_0)+C\int_{z_0}^{z}\prod_{j=1}^{n-1}(\zeta-x_j)^{\alpha_j-1}\,d\zeta=A+C\int_{z_0}^{z}\prod_{j=1}^{n-1}(\zeta-x_j)^{\alpha_j-1}\,d\zeta,$$
+which completes the proof of the Schwarz–Christoffel formula. <span class="qed">∎</span></p>
+
+<h2 id="ex">Worked example — mapping onto a rectangle</h2>
+<div class="box"><b>Example 4 (rectangle, prevertices $0,1,t,\infty$).</b> Let $P$ be a rectangle: $n=4$ and every interior angle is $\pi/2$, so $\alpha_1=\alpha_2=\alpha_3=\alpha_4=\tfrac12$. The three real degrees of freedom of $\operatorname{Aut}(\mathbb H)$ let us normalize three prevertices to $x_1=0$, $x_2=1$, $x_4=\infty$; the remaining prevertex is then a real number $x_3=t\gt 1$. The Schwarz–Christoffel formula gives
+$$F'(z)=C\,\big[z(z-1)(z-t)\big]^{-1/2},\qquad F(z)=A+C\int_{z_0}^{z}\frac{d\zeta}{\sqrt{\zeta(\zeta-1)(\zeta-t)}}.$$</div>
+<p><b>Boundary correspondence and exponent at infinity.</b></p>
+<ul>
+<li>As $x$ runs over $\mathbb R$, the intervals $(-\infty,0)$, $(0,1)$, $(1,t)$, $(t,+\infty)$ map onto the four straight sides of the rectangle, with a $90^\circ$ counterclockwise turn at each of $0,1,t$.</li>
+<li>As $|z|\to\infty$, $\big[z(z-1)(z-t)\big]^{-1/2}=O(|z|^{-3/2})$. This matches Stage 3 exactly, since $1+\alpha_4=\tfrac32$; the decay makes the integral converge at $\infty$, so $F(\infty)=w_4$ is finite and is the fourth right-angle corner.</li>
+</ul>
+<p><b>Side-length ratio and the accessory-parameter problem.</b> The lengths of two adjacent sides are the convergent real integrals
+$$L_1=|C|\int_0^1\frac{dx}{\sqrt{x(1-x)(t-x)}},\qquad L_2=|C|\int_1^t\frac{dx}{\sqrt{x(x-1)(t-x)}}.$$
+In the ratio $L_2/L_1$ the factor $|C|$ cancels. Writing the integrals as complete elliptic integrals gives
+$$\frac{L_2}{L_1}=\frac{K(1-1/t)}{K(1/t)}\qquad(K(m)\ \text{the complete elliptic integral of the first kind with parameter } m),$$
+which is a strictly increasing continuous function of $t\in(1,\infty)$ with values from $0$ to $\infty$ (it equals $1$ at $t=2$, the square). So the aspect ratio $L_2/L_1$ determines $t$ implicitly and uniquely. Note that the theorem describes the map onto a <em>given</em> polygon; finding the prevertices $x_j$ explicitly from prescribed side lengths (the accessory-parameter problem) is a separate, generally transcendental problem.</p>
+
+<h2 id="overview">Overview of the chain of ideas</h2>
 <table>
-<tr><th>Step</th><th>Input</th><th>Action</th><th>Output</th></tr>
-<tr><td>2.1</td><td>$F$ maps $I_j$ onto a straight side</td><td>Rotate, then reflect across $I_j$</td><td>$F'(x)=|F'(x)|e^{i\theta_j}\neq0$; $\theta_{j+1}\equiv\theta_j+\pi(1-\alpha_j)$</td></tr>
+<tr><th>Stage / step</th><th>Input</th><th>Action</th><th>Output</th></tr>
+<tr><td>0</td><td>Riemann mapping, Carathéodory</td><td>Compose with $T(z)=p_n-1/z$</td><td>$F:\mathbb H\to P$ with $F(\infty)=w_n$, ordered prevertices</td></tr>
+<tr><td>1</td><td>Corner geometry at $w_j$</td><td>Straighten with $\psi_j=(\cdot)^{1/\alpha_j}$, reflect</td><td>$F'=(z-x_j)^{\alpha_j-1}h_j$, $h_j\ne0$</td></tr>
+<tr><td>2.1</td><td>$F$ maps $I_j$ onto a straight side</td><td>Rotate, then reflect across $I_j$</td><td>$F'(x)=|F'(x)|e^{i\theta_j}\ne0$; $\theta_{j+1}\equiv\theta_j+\pi(1-\alpha_j)$</td></tr>
 <tr><td>2.2</td><td>$\theta_j$ and the turning angles</td><td>Build $G=F'\prod(z-x_k)^{1-\alpha_k}$, compute $\arg G$</td><td>Jumps cancel: $\arg G\equiv\theta_n$ on all $I_j$, so $\tilde G>0$ on $\mathbb R$</td></tr>
-<tr><td>2.3</td><td>$\tilde G>0$ on $\mathbb R$; Stage 1</td><td>Reflect, then remove the punctures $x_j$</td><td>$\tilde G$ is entire → Stage 3 (bounded) → Liouville</td></tr>
+<tr><td>2.3</td><td>$\tilde G>0$ on $\mathbb R$; Lemma 1</td><td>Reflect, then remove the punctures $x_j$</td><td>$\tilde G$ is entire</td></tr>
+<tr><td>3</td><td>$u=-1/z$, Lemma 1 at $w_n$, $\sum\alpha_j=n-2$</td><td>Bound $\tilde G$ near $\infty$; Liouville</td><td>$\tilde G$ constant, $F'=C\prod(z-x_j)^{\alpha_j-1}$, integrate</td></tr>
 </table>
 
-<h2 id="faq">5. Frequently asked questions</h2>
+<h2 id="faq">Frequently asked questions</h2>
+<details><summary>Why is Lemma 1 stated on a full disc, not only on the half-disc?</summary>
+The function $h_j$ comes from the reflected map $\kappa_j$, which is holomorphic on the whole disc $D_{\delta_j}(x_j)$. This is exactly what makes $\tilde G=e^{-i\theta_n}h_j\prod_{k\ne j}(z-x_k)^{1-\alpha_k}$ bounded near $x_j$ in Step 2.3.</details>
+<details><summary>Why can we apply Lemma 1 at infinity?</summary>
+After $u=-1/z$ the point $\infty$ becomes the finite boundary point $u=0$, which $\tilde F$ sends to the vertex $w_n$ of angle $\pi\alpha_n$. Lemma 1 uses only the local geometry of the polygon at a vertex and the boundary behaviour of the map, so it applies verbatim.</details>
+<details><summary>Why does the exponent sum equal $1+\alpha_n$?</summary>
+Because $\sum_{j=1}^n\alpha_j=n-2$ (angle sum of an $n$-gon is $(n-2)\pi$), $\sum_{j=1}^{n-1}(1-\alpha_j)=(n-1)-(n-2-\alpha_n)=1+\alpha_n$. This is exactly the decay rate $|z|^{-1-\alpha_n}$ of $|F'|$ at infinity, so the two powers of $|z|$ cancel in $|\tilde G|$.</details>
 <details><summary>Why construct $G$ at all?</summary>
 $F'$ has a fractional-power singularity at every $x_j$ and its argument jumps at every $x_j$. Multiplying by the opposite powers removes both problems, and the theorem becomes "$G$ is constant".</details>
 <details><summary>Why is the exponent exactly $1-\alpha_k$?</summary>
@@ -169,5 +259,12 @@ Dividing by the (nonvanishing) factors gives $F'(z)=C\prod_k(z-x_k)^{\alpha_k-1}
 <details><summary>Why does $h_j$ in the corner lemma look like a product of the other factors?</summary>
 If the final formula holds, comparing it with $F'=(z-x_j)^{\alpha_j-1}h_j$ near $x_j$ shows $h_j(z)=C\prod_{k\neq j}(z-x_k)^{\alpha_k-1}$. This is a consequence of the theorem, not an input to the proof.</details>
 
-<footer>Stage 2 of the Schwarz–Christoffel project. Standard inputs used: Riemann Mapping Theorem, Carathéodory boundary extension, Stage 1 corner lemma, Schwarz reflection principle, Riemann's removable singularity theorem.</footer>
+<h2 id="refs">References</h2>
+<ol>
+<li>Lars V. Ahlfors, <em>Complex Analysis</em>, 3rd ed., McGraw-Hill, 1979.</li>
+<li>Joseph Bak and Donald J. Newman, <em>Complex Analysis</em>, 3rd ed., Springer, 2010.</li>
+<li>Elias M. Stein and Rami Shakarchi, <em>Complex Analysis</em>, Princeton Lectures in Analysis II, Princeton University Press, 2003.</li>
+</ol>
+
+<footer>Group B final project notes: Stages 0–3 and the rectangle example. Standard inputs used: Riemann Mapping Theorem, Carathéodory boundary extension, Schwarz reflection principle, Riemann's removable singularity theorem, Liouville's theorem.</footer>
 </div></body></html>
