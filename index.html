@@ -40,11 +40,11 @@ footer{margin-top:50px;color:var(--mut);font-size:14px;border-top:1px solid #e5e
 <nav><a href="#setup">Setup</a><a href="#s21">Step 2.1</a><a href="#s22">Step 2.2</a><a href="#s23">Step 2.3</a><a href="#overview">Overview</a><a href="#faq">FAQ</a></nav>
 
 <h2 id="setup">0. Setting and inputs</h2>
-<p>Let $\mathbb H=\{z:\operatorname{Im}z>0\}$ and let $P$ be a bounded simple polygon with vertices $w_1,\dots,w_n$ in counterclockwise order and interior angles $\pi\alpha_j$ ($0<\alpha_j<2$, $\sum_{j=1}^n\alpha_j=n-2$). Let $F:\mathbb H\to P$ be a biholomorphism with continuous boundary extension satisfying
-$$F(x_j)=w_j\ (1\le j\le n-1),\qquad F(\infty)=w_n,\qquad x_1<\dots<x_{n-1}.$$
+<p>Let $\mathbb H=\{z:\operatorname{Im}z>0\}$ and let $P$ be a bounded simple polygon with vertices $w_1,\dots,w_n$ in counterclockwise order and interior angles $\pi\alpha_j$ ($0\lt \alpha_j\lt 2$, $\sum_{j=1}^n\alpha_j=n-2$). Let $F:\mathbb H\to P$ be a biholomorphism with continuous boundary extension satisfying
+$$F(x_j)=w_j\ (1\le j\le n-1),\qquad F(\infty)=w_n,\qquad x_1\lt \dots\lt x_{n-1}.$$
 Put $x_0=-\infty$, $x_n=+\infty$, $I_j=(x_{j-1},x_j)$ for $1\le j\le n$, and let $E_j$ be the side of $P$ with endpoints $w_{j-1},w_j$ (with $w_0:=w_n$). Then $F(I_j)=E_j$. The boundary of $P$ is traversed counterclockwise as $x$ runs over $\mathbb R$ from $-\infty$ to $+\infty$.</p>
 
-<p><b>Branch convention.</b> For $u\in\mathbb C\setminus\{0\}$ with $0\le \arg u\le\pi$ we set $u^{\beta}=\exp(\beta(\ln|u|+i\arg u))$. For $z\in\mathbb H$ we have $0<\arg(z-x_k)<\pi$, so every $(z-x_k)^{\beta}$ is holomorphic and nonvanishing on $\mathbb H$, and $[(z-x_k)^{\beta}]^{-1}=(z-x_k)^{-\beta}$.</p>
+<p><b>Branch convention.</b> For $u\in\mathbb C\setminus\{0\}$ with $0\le \arg u\le\pi$ we set $u^{\beta}=\exp(\beta(\ln|u|+i\arg u))$. For $z\in\mathbb H$ we have $0\lt \arg(z-x_k)\lt \pi$, so every $(z-x_k)^{\beta}$ is holomorphic and nonvanishing on $\mathbb H$, and $[(z-x_k)^{\beta}]^{-1}=(z-x_k)^{-\beta}$.</p>
 
 <div class="box"><b>Input from Stage 1 (corner lemma).</b> For each finite prevertex $x_j$ there are $\delta_j>0$ and a holomorphic, nowhere-zero function $h_j$ on the disc $D_{\delta_j}(x_j)$ such that
 $$F'(z)=(z-x_j)^{\alpha_j-1}\,h_j(z)\qquad\text{for } z\in D_{\delta_j}(x_j)\cap\mathbb H.$$
@@ -69,14 +69,14 @@ Then $F_j$ maps $I_j$ strictly increasingly onto $(0,|w_j-w_{j-1}|)\subset\mathb
 <h3>Jump of the direction at a vertex</h3>
 <p>Traversing $\partial P$ counterclockwise turns left by the exterior angle $\pi(1-\alpha_j)$ at $w_j$. Therefore
 $$\theta_{j+1}\equiv\theta_j+\pi(1-\alpha_j)\pmod{2\pi},\qquad 1\le j\le n-1.\tag{2.1}$$
-(For a convex corner $\alpha_j<1$ the turn is left; for a concave one $\alpha_j>1$ the angle $\pi(1-\alpha_j)$ is negative, i.e. a right turn. The formula covers both.)</p>
+(For a convex corner $\alpha_j\lt 1$ the turn is left; for a concave one $\alpha_j>1$ the angle $\pi(1-\alpha_j)$ is negative, i.e. a right turn. The formula covers both.)</p>
 
 <h2 id="s22">2. Step 2.2 — Construction of $G$ and cancellation of the jumps</h2>
 <div class="box"><b>Claim 2.2.</b> For $x\in I_j$ (with $G$ extended continuously to the real axis),
 $$G(x)=\Big(|F'(x)|\prod_{k=1}^{n-1}|x-x_k|^{1-\alpha_k}\Big)\,e^{i\varphi_j},\qquad \varphi_j=\theta_j+\pi\sum_{k=j}^{n-1}(1-\alpha_k),$$
 where the sum is empty (equal to $0$) when $j=n$. Moreover $e^{i\varphi_j}=e^{i\theta_n}$ for every $j$.</div>
 <div class="proof">
-<p><b>Proof.</b> Fix $x\in I_j=(x_{j-1},x_j)$. For $k\le j-1$ we have $x>x_k$, so $\arg(x-x_k)=0$ and $(x-x_k)^{1-\alpha_k}=|x-x_k|^{1-\alpha_k}$. For $k\ge j$ we have $x<x_k$, so $\arg(x-x_k)=\pi$ and $(x-x_k)^{1-\alpha_k}=|x-x_k|^{1-\alpha_k}e^{i\pi(1-\alpha_k)}$. Multiplying by $F'(x)=|F'(x)|e^{i\theta_j}$ gives the displayed formula. The bracket is a product of positive numbers, so $\varphi_j$ is the argument of $G(x)$.</p>
+<p><b>Proof.</b> Fix $x\in I_j=(x_{j-1},x_j)$. For $k\le j-1$ we have $x>x_k$, so $\arg(x-x_k)=0$ and $(x-x_k)^{1-\alpha_k}=|x-x_k|^{1-\alpha_k}$. For $k\ge j$ we have $x\lt x_k$, so $\arg(x-x_k)=\pi$ and $(x-x_k)^{1-\alpha_k}=|x-x_k|^{1-\alpha_k}e^{i\pi(1-\alpha_k)}$. Multiplying by $F'(x)=|F'(x)|e^{i\theta_j}$ gives the displayed formula. The bracket is a product of positive numbers, so $\varphi_j$ is the argument of $G(x)$.</p>
 <p>Now compare consecutive intervals. Using (2.1),
 $$\varphi_{j+1}-\varphi_j=(\theta_{j+1}-\theta_j)-\pi(1-\alpha_j)\equiv\pi(1-\alpha_j)-\pi(1-\alpha_j)=0\pmod{2\pi}.$$
 Thus $e^{i\varphi_j}$ does not depend on $j$. For $j=n$ the sum is empty, so $\varphi_n=\theta_n$ and therefore $e^{i\varphi_j}=e^{i\theta_n}$ for all $j$. <span class="qed">∎</span></p>
@@ -107,7 +107,7 @@ The factor $e^{-i\theta_n}$ only rotates the common direction onto the positive 
 <h2 id="s23">3. Step 2.3 — Global reflection and removal of the prevertices</h2>
 
 <h3>(a) Reflection across the real axis</h3>
-<p>By Claim 2.2, $\tilde G$ is continuous up to each $I_j$ (because $F'$ is, by Step 2.1) and takes strictly positive real values on $\mathbb R\setminus\{x_1,\dots,x_{n-1}\}$. Apply the Schwarz reflection principle across each open interval $I_1,\dots,I_n$: $\tilde G$ extends holomorphically across $I_j$ by $\tilde G(z)=\overline{\tilde G(\bar z)}$ for $\operatorname{Im}z<0$. These extensions agree on the lower half-plane, so we obtain one single-valued holomorphic function on
+<p>By Claim 2.2, $\tilde G$ is continuous up to each $I_j$ (because $F'$ is, by Step 2.1) and takes strictly positive real values on $\mathbb R\setminus\{x_1,\dots,x_{n-1}\}$. Apply the Schwarz reflection principle across each open interval $I_1,\dots,I_n$: $\tilde G$ extends holomorphically across $I_j$ by $\tilde G(z)=\overline{\tilde G(\bar z)}$ for $\operatorname{Im}z\lt 0$. These extensions agree on the lower half-plane, so we obtain one single-valued holomorphic function on
 $$\mathbb C\setminus\{x_1,\dots,x_{n-1}\}.$$
 Reflection treats every real point except the prevertices; each $x_j$ is still a puncture.</p>
 
@@ -126,14 +126,14 @@ Reflection treats every real point except the prevertices; each $x_j$ is still a
 </figure>
 
 <h3>(b) The prevertices are removable</h3>
-<div class="box"><b>Claim 2.3.</b> For every $j\in\{1,\dots,n-1\}$ the function $\tilde G$ is bounded on some punctured disc $0<|z-x_j|<\rho_j$. Hence $x_j$ is a removable singularity.</div>
+<div class="box"><b>Claim 2.3.</b> For every $j\in\{1,\dots,n-1\}$ the function $\tilde G$ is bounded on some punctured disc $0\lt |z-x_j|\lt \rho_j$. Hence $x_j$ is a removable singularity.</div>
 <div class="proof">
 <p><b>Proof.</b> Fix $j$. Shrink $\delta_j$ from Stage 1 so that $x_k\notin D_{\delta_j}(x_j)$ for all $k\ne j$ and put $\rho_j=\delta_j$. For $z\in D^+:=D_{\rho_j}(x_j)\cap\mathbb H$, substituting the corner lemma into the definition of $\tilde G$,
 $$\tilde G(z)=e^{-i\theta_n}\,(z-x_j)^{\alpha_j-1}h_j(z)\,(z-x_j)^{1-\alpha_j}\prod_{k\ne j}(z-x_k)^{1-\alpha_k}.$$
-Both powers of $(z-x_j)$ use the same branch $0<\arg<\pi$, so $(z-x_j)^{\alpha_j-1}(z-x_j)^{1-\alpha_j}=1$ and
+Both powers of $(z-x_j)$ use the same branch $0\lt \arg\lt \pi$, so $(z-x_j)^{\alpha_j-1}(z-x_j)^{1-\alpha_j}=1$ and
 $$\tilde G(z)=e^{-i\theta_n}\,h_j(z)\prod_{k\ne j}(z-x_k)^{1-\alpha_k}.$$
 The right-hand side is holomorphic on the whole disc $D_{\rho_j}(x_j)$ (shrinking $\rho_j$ if necessary so that $h_j$ is continuous on the closed disc), because $x_k\notin D_{\rho_j}(x_j)$ for $k\ne j$. Hence it is bounded there, say by $M_j$. In particular $|\tilde G|\le M_j$ on $D^+$ and on the real points of the punctured disc (by continuity of the right-hand side).</p>
-<p>For $z$ in the lower half of the punctured disc, reflection gives $|\tilde G(z)|=|\tilde G(\bar z)|\le M_j$. So $\tilde G$ is bounded on $0<|z-x_j|<\rho_j$, and by Riemann's removable singularity theorem it extends holomorphically to $x_j$. <span class="qed">∎</span></p>
+<p>For $z$ in the lower half of the punctured disc, reflection gives $|\tilde G(z)|=|\tilde G(\bar z)|\le M_j$. So $\tilde G$ is bounded on $0\lt |z-x_j|\lt \rho_j$, and by Riemann's removable singularity theorem it extends holomorphically to $x_j$. <span class="qed">∎</span></p>
 </div>
 
 <h3>(c) Conclusion of Stage 2</h3>
