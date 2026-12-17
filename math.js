@@ -1,7 +1,7 @@
 (function(){
 var page=location.pathname.split('/').pop()||'index.html';
 var nav=document.querySelector('nav');
-if(nav&&!nav.querySelector("a[href='interactive.html']")){var l=document.createElement('a');l.href='interactive.html';l.textContent='Interactive';nav.appendChild(l);}
+if(nav){[['interactive.html','Interactive'],['folding.html','Folding demo']].forEach(function(e){if(!nav.querySelector("a[href='"+e[0]+"']")){var l=document.createElement('a');l.href=e[0];l.textContent=e[1];nav.appendChild(l);}});}
 var T={'stage1.html':['exp1','Experiment 1 — flatten a corner with w ↦ w^(1/α) and apply Schwarz reflection'],'stage2.html':['exp2','Experiment 2 — watch arg F′(z) and the turning angles of the polygon'],'stage3.html':['exp3','Experiment 3 — the substitution u = −1/z and the Liouville estimate']};
 if(T[page]&&nav){var d=document.createElement('div');d.className='box';d.innerHTML="<b>Interactive.</b> <a href='interactive.html#"+T[page][0]+"'>"+T[page][1]+" →</a>";nav.insertAdjacentElement('afterend',d);}
 if(page==='interactive.html'){
