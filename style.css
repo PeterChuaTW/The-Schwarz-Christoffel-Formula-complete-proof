@@ -1,5 +1,7 @@
 :root{--fg:#1f2937;--mut:#6b7280;--bg:#fff;--ac:#4f46e5;--box:#f3f4f6;--c1:#2563eb;--c2:#d97706;--c3:#059669;--c4:#db2777}
 *{box-sizing:border-box}
+.katex,.katex *{box-sizing:content-box}
+.katex svg{margin:0 !important;max-width:none !important}
 body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg);line-height:1.7;font-size:17px}
 .wrap{max-width:860px;margin:0 auto;padding:30px 22px 80px}
 header{border-bottom:3px solid var(--ac);margin-bottom:24px;padding-bottom:12px}
