@@ -26,12 +26,12 @@
 <nav><a href='index.html'>Theorem</a><a href='stage0.html'>Stage 0</a><a href='stage1.html'>Stage 1</a><a href='stage2.html'>Stage 2</a><a href='stage3.html'>Stage 3</a><a href='example.html'>Example</a><a href='overview.html'>Overview</a><a href='faq.html'>FAQ</a><a href='refs.html'>References</a><a href='interactive.html'>Interactive</a></nav>
 
 <div class='tabs'>
-<button id='tb1' class='on'>1. Argument and turning angles</button>
-<button id='tb2'>2. Flattening a corner and reflection</button>
-<button id='tb3'>3. u = −1/z and Liouville</button>
+<button id='tb2' class='on'>Experiment 1 · Stage 1 — Flattening a corner and reflection</button>
+<button id='tb1'>Experiment 2 · Stage 2 — Argument and turning angles</button>
+<button id='tb3'>Experiment 3 · Stage 3 — u = −1/z and Liouville</button>
 </div>
 
-<section id='tab1'>
+<section id='tab1' style='display:none'>
 <div class='card'>
 <p>Take $F'(z)=\prod_k (z-x_k)^{\alpha_k-1}$ with $C=1$ and watch what the argument of $F'$ does while $z$ moves in the upper half-plane (Stage 2, Steps 2.1–2.2). All curves below are computed numerically from the Schwarz–Christoffel integral.</p>
 <div class='ctl'><label for='pre1'>Polygon</label><select id='pre1'></select></div>
@@ -47,7 +47,7 @@
 </div>
 </section>
 
-<section id='tab2' style='display:none'>
+<section id='tab2'>
 <div class='card'>
 <p>Stage 1 (Lemma 1): near a vertex $w_j$ with interior angle $\pi\alpha$, the map $\Phi(w)=(w-w_j)^{1/\alpha}$ opens the corner to a straight angle $\pi$. A real-analytic boundary can then be continued by Schwarz reflection.</p>
 <div class='ctl'><label for='as'>Interior angle parameter $\alpha$</label><input id='as' type='range' min='0.2' max='1.9' step='0.01' value='0.5'><span class='val' id='av'></span></div>
@@ -311,7 +311,7 @@ function init(){
   $('rs').addEventListener('input',e=>{S3.R=+e.target.value;render3();});
   $('ths').addEventListener('input',e=>{S3.th=+e.target.value;render3();});
   for(let i=1;i<=3;i++)$('tb'+i).addEventListener('click',()=>showTab(i));
-  showTab(1);
+  showTab(2);
 }
 
 init();
