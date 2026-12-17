@@ -8,9 +8,11 @@
 <script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js'></script>
 <script defer src='math.js'></script>
 <style>
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs{display:flex;gap:6px;margin:14px 0}
 .tabs button,.btn{font:inherit;font-weight:600;padding:8px 14px;border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;border-radius:8px;cursor:pointer}
 .tabs button.on,.btn.go{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.tabs button{flex:1;min-width:0;padding:6px 8px;font-size:14px;line-height:1.35;text-align:center}
+.tabs button small{display:block;font-weight:400;font-size:12px}
 .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:14px 0}
 .ctl{display:grid;grid-template-columns:190px 1fr 110px;gap:10px;align-items:center;margin:8px 0}
 .ctl input[type=range]{width:100%}
@@ -26,9 +28,9 @@
 <nav><a href='index.html'>Theorem</a><a href='stage0.html'>Stage 0</a><a href='stage1.html'>Stage 1</a><a href='stage2.html'>Stage 2</a><a href='stage3.html'>Stage 3</a><a href='example.html'>Example</a><a href='overview.html'>Overview</a><a href='faq.html'>FAQ</a><a href='refs.html'>References</a><a href='interactive.html'>Interactive</a></nav>
 
 <div class='tabs'>
-<button id='tb2' class='on'>Experiment 1 · Stage 1 — Flattening a corner and reflection</button>
-<button id='tb1'>Experiment 2 · Stage 2 — Argument and turning angles</button>
-<button id='tb3'>Experiment 3 · Stage 3 — u = −1/z and Liouville</button>
+<button id='tb2' class='on'>Experiment 1 · Stage 1<small>Flattening a corner and reflection</small></button>
+<button id='tb1'>Experiment 2 · Stage 2<small>Argument and turning angles</small></button>
+<button id='tb3'>Experiment 3 · Stage 3<small>u = −1/z and Liouville</small></button>
 </div>
 
 <section id='tab1' style='display:none'>
