@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Interactive classroom — Schwarz–Christoffel</title>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css'>
+<link rel='stylesheet' href='style.css'>
+<script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js'></script>
+<script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js'></script>
+<script defer src='math.js'></script>
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button,.btn{font:inherit;font-weight:600;padding:8px 14px;border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;border-radius:8px;cursor:pointer}
+.tabs button.on,.btn.go{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:14px 0}
+.ctl{display:grid;grid-template-columns:190px 1fr 110px;gap:10px;align-items:center;margin:8px 0}
+.ctl input[type=range]{width:100%}
+.ctl select{font:inherit;padding:6px;border-radius:6px;border:1px solid #d1d5db;grid-column:2/4}
+.val{font-variant-numeric:tabular-nums;color:#4338ca;font-weight:600}
+.note{background:#ecfdf5;border-left:4px solid #059669;border-radius:6px;padding:8px 14px;margin:10px 0}
+@media(max-width:640px){.ctl{grid-template-columns:1fr 90px}.ctl label{grid-column:1/-1}.ctl select{grid-column:1/-1}}
+</style></head><body><div class='wrap'>
+<header><h1>The Schwarz–Christoffel Formula</h1><div class='sub'>Interactive classroom — three experiments that mirror the proof</div></header>
+<nav><a href='index.html'>Theorem</a><a href='stage0.html'>Stage 0</a><a href='stage1.html'>Stage 1</a><a href='stage2.html'>Stage 2</a><a href='stage3.html'>Stage 3</a><a href='example.html'>Example</a><a href='overview.html'>Overview</a><a href='faq.html'>FAQ</a><a href='refs.html'>References</a><a href='interactive.html'>Interactive</a></nav>
+
+<div class='tabs'>
+<button id='tb1' class='on'>1. Argument and turning angles</button>
+<button id='tb2'>2. Flattening a corner and reflection</button>
+<button id='tb3'>3. u = −1/z and Liouville</button>
+</div>
+
+<section id='tab1'>
+<div class='card'>
+<p>Take $F'(z)=\prod_k (z-x_k)^{\alpha_k-1}$ with $C=1$ and watch what the argument of $F'$ does while $z$ moves in the upper half-plane (Stage 2, Steps 2.1–2.2). All curves below are computed numerically from the Schwarz–Christoffel integral.</p>
+<div class='ctl'><label for='pre1'>Polygon</label><select id='pre1'></select></div>
+<div class='ctl'><label for='xs'>Horizontal position $x$</label><input id='xs' type='range' min='-3.5' max='3.5' step='0.01' value='-2.2'><span class='val' id='xv'></span></div>
+<div class='ctl'><label for='ys'>Height above the real axis $y$ (log scale)</label><input id='ys' type='range' min='0' max='1' step='0.005' value='0.6'><span class='val' id='yv'></span></div>
+<p><button id='play' class='btn go'>▶ Play sweep</button></p>
+<figure><div id='z1'></div></figure>
+<figure><div id='w1'></div></figure>
+<div id='p1'></div>
+<div class='note'><b>What to look for.</b> Keep $y$ tiny and sweep $x$: the green arrow in the polygon stays parallel to one side and turns by $(1-\alpha_k)\pi$ exactly when $z$ passes $x_k$. This is the statement $\theta_{j+1}\equiv\theta_j+\pi(1-\alpha_j)$ of Step 2.1.</div>
+</div>
+</section>
+
+<section id='tab2' style='display:none'>
+<div class='card'>
+<p>Stage 1 (Lemma 1): near a vertex $w_j$ with interior angle $\pi\alpha$, the map $\Phi(w)=(w-w_j)^{1/\alpha}$ opens the corner to a straight angle $\pi$. A real-analytic boundary can then be continued by Schwarz reflection.</p>
+<div class='ctl'><label for='as'>Interior angle parameter $\alpha$</label><input id='as' type='range' min='0.2' max='1.9' step='0.01' value='0.5'><span class='val' id='av'></span></div>
+<div class='ctl'><label for='ts'>Morph $w\mapsto w^{p}$, $p=1+(1/\alpha-1)t$</label><input id='ts' type='range' min='0' max='1' step='0.01' value='0'><span class='val' id='tv'></span></div>
+<p><button id='refl' class='btn go'>Apply Schwarz reflection</button></p>
+<p class='sub' id='flat'></p>
+<figure><div id='w2'></div></figure>
+<figure><div id='p2'></div></figure>
+<details><summary>Derivation of $F'(z)=(z-x_j)^{\alpha-1}h(z)$</summary>
+<ol>
+<li>Let $\psi(z)=\Phi(F(z))=\big(e^{-i\theta}(F(z)-w_j)\big)^{1/\alpha}$. It maps a half-disc around $x_j$ into $\mathbb H$ and a real interval into $\mathbb R$.</li>
+<li>Schwarz reflection extends $\psi$ to a full disc; it is injective, so $\psi'(x_j)\ne0$.</li>
+<li>Hence $\psi(z)=(z-x_j)\kappa(z)$ with $\kappa(x_j)\ne0$.</li>
+<li>Therefore $F(z)-w_j=e^{i\theta}\psi(z)^{\alpha}=e^{i\theta}(z-x_j)^{\alpha}\kappa(z)^{\alpha}$ and differentiating gives $F'(z)=(z-x_j)^{\alpha-1}h(z)$ with $h$ holomorphic and nonzero.</li>
+</ol></details>
+</div>
+</section>
+
+<section id='tab3' style='display:none'>
+<div class='card'>
+<p>Stage 3: the substitution $u=-1/z$ keeps $\mathbb H$ and moves $\infty$ to $u=0$, so the behaviour at $\infty$ is Lemma 1 applied at the vertex $w_n$. The large region $|z|>R$ becomes the tiny half-disc $|u|<1/R$.</p>
+<div class='ctl'><label for='pre3'>Polygon</label><select id='pre3'></select></div>
+<div class='ctl'><label for='rs'>Radius $R=|z|$</label><input id='rs' type='range' min='1.5' max='12' step='0.1' value='4'><span class='val' id='rv'></span></div>
+<div class='ctl'><label for='ths'>Angle $\theta$ of $z=Re^{i\theta}$</label><input id='ths' type='range' min='5' max='175' step='1' value='70'><span class='val' id='thv'></span></div>
+<figure><div id='z3'></div></figure>
+<figure><div id='u3'></div></figure>
+<div id='p3'></div>
+<div class='note'><b>Why $\tilde G$ is bounded.</b> Near $\infty$, $|F'(z)|\le M|z|^{-1-\alpha_n}$, while $\prod_{k\lt n}|z-x_k|^{1-\alpha_k}\lesssim|z|^{\sum(1-\alpha_k)}=|z|^{1+\alpha_n}$. The powers cancel, which is the table row above staying bounded as $R$ grows. A bounded entire function is constant (Liouville).</div>
+</div>
+</section>
+
+<div class='pager'><a href='example.html'>← Example</a><span></span></div>
+<footer>Interactive companion to the Stage 0–3 proof. All pictures are computed in your browser from the Schwarz–Christoffel integral; no external plotting library is used.</footer>
+</div>
+<script>
+
+function mkPoly(alpha, xs){
+  const n=alpha.length, a=alpha.slice(0,n-1).map(v=>v-1);
+  const an=alpha[n-1], s=a.reduce((p,q)=>p+q,0);
+  return {alpha, xs, a, an, s, n};
+}
+function dArg(P,zx,zy){
+  const th=[];
+  for(let k=0;k<P.xs.length;k++) th.push(Math.atan2(Math.max(zy,0), zx-P.xs[k]));
+  return th;
+}
+function fprime(P,zx,zy){
+  let m=0, ar=0;
+  for(let k=0;k<P.xs.length;k++){
+    const dx=zx-P.xs[k], dy=zy;
+    m+=P.a[k]*0.5*Math.log(dx*dx+dy*dy);
+    ar+=P.a[k]*Math.atan2(Math.max(dy,0),dx);
+  }
+  const e=Math.exp(m);
+  return [e*Math.cos(ar), e*Math.sin(ar), ar, m];
+}
+function tails(P,L){
+  const t=Math.pow(L,-P.an)/P.an, ph=Math.PI*P.s;
+  return {right:[t,0], left:[t*Math.cos(ph), t*Math.sin(ph)]};
+}
+function buildGrid(P,y,L){
+  const set=[], h=Math.max(y,0.0005);
+  for(let x=-3.6;x<=3.6001;x+=0.01) set.push(+x.toFixed(6));
+  for(const p of P.xs){
+    set.push(p);
+    for(let d=h*0.25; d<0.5; d*=1.15){ set.push(p+d); set.push(p-d); }
+  }
+  for(let x=3.6;x<L;x*=1.03){ set.push(x); set.push(-x); }
+  set.push(L); set.push(-L);
+  set.sort((p,q)=>p-q);
+  const out=[set[0]];
+  for(let i=1;i<set.length;i++) if(set[i]-out[out.length-1]>1e-9) out.push(set[i]);
+  return out;
+}
+function buildLine(P,y,L){
+  L=L||300;
+  const xs=buildGrid(P,y,L), T=tails(P,L);
+  const F=new Array(xs.length);
+  F[0]=[T.left[0],T.left[1]];
+  for(let i=0;i<xs.length-1;i++){
+    const mx=0.5*(xs[i]+xs[i+1]), dx=xs[i+1]-xs[i];
+    const f=fprime(P,mx,y);
+    F[i+1]=[F[i][0]+f[0]*dx, F[i][1]+f[1]*dx];
+  }
+  return {xs,F,T,L};
+}
+function interpLine(line,x){
+  const xs=line.xs, F=line.F;
+  if(x<=xs[0]) return F[0];
+  if(x>=xs[xs.length-1]) return F[F.length-1];
+  let lo=0, hi=xs.length-1;
+  while(hi-lo>1){ const m=(lo+hi)>>1; if(xs[m]>x) hi=m; else lo=m; }
+  const t=(x-xs[lo])/(xs[hi]-xs[lo]);
+  return [F[lo][0]+t*(F[hi][0]-F[lo][0]), F[lo][1]+t*(F[hi][1]-F[lo][1])];
+}
+const PRESETS={
+  tri:{name:'Triangle (n = 3)', alpha:[1/3,1/3,1/3], xs:[-1,1]},
+  rect:{name:'Rectangle (n = 4)', alpha:[.5,.5,.5,.5], xs:[-1,1,3]},
+  conc:{name:'Concave quadrilateral (n = 4, α₁ > 1)', alpha:[1.5,.25,.15,.1], xs:[-1,.5,2]}
+};
+
+const $=id=>document.getElementById(id);
+const PI=Math.PI, deg=r=>r*180/PI, SUB=['₁','₂','₃','₄','₅'];
+const f2=(v,d)=>{d=d===undefined?2:d;const s=Math.abs(v).toFixed(d);return (v<-0.5*Math.pow(10,-d)?'−':'')+s;};
+const COL=['#2563eb','#d97706','#059669','#db2777'];
+function view(x0,x1,y0,y1,W,H,m){
+  const s=Math.min((W-2*m)/(x1-x0),(H-2*m)/(y1-y0));
+  const ox=m+((W-2*m)-s*(x1-x0))/2, oy=m+((H-2*m)-s*(y1-y0))/2;
+  return {s,X:x=>ox+s*(x-x0),Y:y=>H-(oy+s*(y-y0))};
+}
+const pt=(v,x,y)=>v.X(x).toFixed(1)+','+v.Y(y).toFixed(1);
+function polyline(v,pts,style){return `<polyline fill='none' `+style+` points='`+pts.map(p=>pt(v,p[0],p[1])).join(' ')+`'/>`;}
+function dot(v,x,y,r,fill,extra){return `<circle cx='`+v.X(x).toFixed(1)+`' cy='`+v.Y(y).toFixed(1)+`' r='`+r+`' fill='`+fill+`' `+(extra||'')+'/>';}
+function txt(v,x,y,s,dx,dy,fill,size){return `<text x='`+(v.X(x)+(dx||0)).toFixed(1)+`' y='`+(v.Y(y)+(dy||0)).toFixed(1)+`' fill='`+(fill||'#1f2937')+`' style='font-size:`+(size||13)+`px'>`+s+'</text>';}
+function arrow(v,x,y,ang,len,col){
+  const x2=x+len*Math.cos(ang), y2=y+len*Math.sin(ang), h=len*0.28, a1=ang+2.8, a2=ang-2.8;
+  return polyline(v,[[x,y],[x2,y2]],`stroke='`+col+`' stroke-width='3'`)+
+   `<polygon fill='`+col+`' points='`+pt(v,x2,y2)+' '+pt(v,x2+h*Math.cos(a1),y2+h*Math.sin(a1))+' '+pt(v,x2+h*Math.cos(a2),y2+h*Math.sin(a2))+`'/>`;
+}
+function svgWrap(W,H,body){return `<svg viewBox='0 0 `+W+' '+H+`' width='100%' role='img'><rect width='`+W+`' height='`+H+`' fill='#fafafa' rx='8'/>`+body+'</svg>';}
+
+/* ---------- Part 1 ---------- */
+const S1={key:'tri',x:-2.2,sy:0.6,timer:null};
+const yOf=()=>0.002*Math.pow(500,S1.sy);
+function setup1(){
+  const pr=PRESETS[S1.key];
+  S1.P=mkPoly(pr.alpha,pr.xs);
+  S1.poly=buildLine(S1.P,1e-4);
+  S1.V=S1.P.xs.map(p=>interpLine(S1.poly,p)); S1.V.push([0,0]);
+  const xsv=S1.V.map(p=>p[0]), ysv=S1.V.map(p=>p[1]);
+  const mx=Math.max(...xsv),nx=Math.min(...xsv),my=Math.max(...ysv),ny=Math.min(...ysv);
+  const pad=0.18*Math.max(mx-nx,my-ny);
+  S1.B=[nx-pad,mx+pad,ny-pad,my+pad];
+  S1.cur=null; S1.curY=-1;
+}
+function render1(){
+  const P=S1.P, y=yOf(), x=S1.x;
+  if(S1.curY!==y){S1.cur=buildLine(P,y);S1.curY=y;}
+  const th=dArg(P,x,y), fp=fprime(P,x,y);
+  /* z-plane */
+  const W=700,H=170, v=view(-3.6,3.6,-0.3,1.05,W,H,12);
+  let s=`<line x1='0' x2='`+W+`' y1='`+v.Y(0)+`' y2='`+v.Y(0)+`' stroke='#6b7280' stroke-width='2'/>`;
+  for(let k=-3;k<=3;k++) s+=txt(v,k,0,k,-3,16,'#6b7280',11);
+  s+=`<line x1='0' x2='`+W+`' y1='`+v.Y(y)+`' y2='`+v.Y(y)+`' stroke='#9ca3af' stroke-dasharray='4 5'/>`;
+  P.xs.forEach((p,k)=>{
+    s+=polyline(v,[[p,0],[x,y]],`stroke='`+COL[k]+`' stroke-width='1.5' opacity='.7'`);
+    const r=0.28, N=24, arc=[]; for(let i=0;i<=N;i++){const a=th[k]*i/N;arc.push([p+r*Math.cos(a),r*Math.sin(a)]);}
+    s+=polyline(v,arc,`stroke='`+COL[k]+`' stroke-width='2.5'`);
+    s+=dot(v,p,0,6,'#fff',`stroke='`+COL[k]+`' stroke-width='2.5'`)+txt(v,p,0,'x'+SUB[k],-6,-12,COL[k],14);
+  });
+  s+=dot(v,x,y,7,'#dc2626')+txt(v,x,y,'z',9,-8,'#dc2626',14);
+  s+=txt(v,-3.55,0.98,'z-plane (upper half-plane ℍ)',0,0,'#6b7280',13);
+  $('z1').innerHTML=svgWrap(W,H,s);
+  /* w-plane */
+  const B=S1.B, W2=420,H2=330, u=view(B[0],B[1],B[2],B[3],W2,H2,14);
+  const ptsAll=S1.poly.xs.map((xx,i)=>S1.poly.F[i]);
+  let w=`<polygon fill='#e0e7ff' stroke='#4f46e5' stroke-width='2' points='`+ptsAll.filter((p,i)=>i%2===0).map(p=>pt(u,p[0],p[1])).join(' ')+`'/>`;
+  const tr=[]; for(let i=0;i<S1.cur.xs.length;i++){const xx=S1.cur.xs[i]; if(xx>=-3.6&&xx<=x) tr.push(S1.cur.F[i]);}
+  const Fz=interpLine(S1.cur,x); tr.push(Fz);
+  if(tr.length>1) w+=polyline(u,tr,`stroke='#dc2626' stroke-width='2.5'`);
+  S1.V.forEach((p,k)=>{const last=k===S1.V.length-1; w+=dot(u,p[0],p[1],5,last?'#6b7280':COL[k])+txt(u,p[0],p[1],'w'+(last?'n':SUB[k]),8,-8,last?'#6b7280':COL[k],14);});
+  const Lw=0.14*Math.max(B[1]-B[0],B[3]-B[2]);
+  w+=arrow(u,Fz[0],Fz[1],fp[2],Lw,'#16a34a')+dot(u,Fz[0],Fz[1],6,'#dc2626');
+  w+=txt(u,B[0],B[3],'w-plane (polygon P): red = image of the line, green = direction of F′(z)',2,12,'#6b7280',12);
+  $('w1').innerHTML=svgWrap(W2,H2,w);
+  /* panel */
+  let t='<table><tr><th>prevertex</th><th>θ = arg(z − x)</th><th>α − 1</th><th>(α − 1)θ</th></tr>';
+  P.xs.forEach((p,k)=>{t+=`<tr><td style='color:`+COL[k]+`'>x`+SUB[k]+' = '+f2(p,1)+'</td><td>'+f2(deg(th[k]),1)+'°</td><td>'+f2(P.a[k],3)+'</td><td>'+f2(deg(P.a[k]*th[k]),1)+'°</td></tr>';});
+  t+=`<tr><th colspan='3'>arg F′(z) = Σ (αₖ − 1)θₖ</th><th>`+f2(deg(fp[2]),1)+'°</th></tr></table>';
+  t+=`<p class='sub'>z = `+f2(x,2)+' + '+f2(y,3)+'i. Lower the height towards 0 and move across a prevertex: θ jumps from 180° to 0°, so arg F′ jumps by −(α − 1)·180° = (1 − α)·180° — exactly the turning angle of the polygon.</p>';
+  $('p1').innerHTML=t;
+  $('xv').textContent=f2(x,2); $('yv').textContent=f2(y,3);
+}
+function play1(){
+  if(S1.timer){clearInterval(S1.timer);S1.timer=null;$('play').textContent='▶ Play sweep';return;}
+  $('play').textContent='⏸ Pause';
+  S1.timer=setInterval(()=>{S1.x+=0.03;if(S1.x>3.5)S1.x=-3.5;$('xs').value=S1.x;render1();},40);
+}
+
+/* ---------- Part 2 ---------- */
+const S2={alpha:0.5,t:0,refl:false};
+function gridPaths(v,ang,p,col){
+  let s=''; const N=60;
+  for(const r of [0.25,0.5,0.75,1]){const pts=[];for(let i=0;i<=N;i++){const a=ang*p*i/N, rr=Math.pow(r,p);pts.push([rr*Math.cos(a),rr*Math.sin(a)]);}
+    s+=polyline(v,pts,`stroke='`+col+`' stroke-width='`+(r===1?2.5:1)+`' opacity='`+(r===1?1:.6)+`'`);}
+  for(let j=0;j<=6;j++){const a=ang*p*j/6; s+=polyline(v,[[0,0],[Math.cos(a),Math.sin(a)]],`stroke='`+col+`' stroke-width='`+((j===0||j===6)?2.5:1)+`' opacity='`+((j===0||j===6)?1:.6)+`'`);}
+  return s;
+}
+function sectorFill(v,ang,p,fill,mirror){
+  const N=80, pts=[[0,0]]; for(let i=0;i<=N;i++){const a=ang*p*i/N;pts.push([Math.cos(a),(mirror?-1:1)*Math.sin(a)]);}
+  return `<polygon fill='`+fill+`' points='`+pts.map(q=>pt(v,q[0],q[1])).join(' ')+`'/>`;
+}
+function render2(){
+  const al=S2.alpha, ang=PI*al, p=1+(1/al-1)*S2.t, W=400,H=330, v=view(-1.2,1.2,-1.2,1.2,W,H,10);
+  let a=sectorFill(v,ang,1,'#e0e7ff',false)+gridPaths(v,ang,1,'#4f46e5')+dot(v,0,0,6,'#dc2626')+txt(v,0,0,'wⱼ',8,16,'#dc2626',14);
+  a+=txt(v,-1.15,1.12,'w-plane: interior angle πα = '+f2(deg(ang),0)+'°',0,0,'#6b7280',13);
+  $('w2').innerHTML=svgWrap(W,H,a);
+  let b=sectorFill(v,ang,p,'#dcfce7',false)+gridPaths(v,ang,p,'#059669');
+  const flat=Math.abs(ang*p-PI)<0.01;
+  if(S2.refl&&flat) b=sectorFill(v,ang,p,'#fee2e2',true)+b+(function(){let s='';for(const r of [0.25,0.5,0.75,1]){const pts=[];for(let i=0;i<=60;i++){const q=PI*i/60;pts.push([r*Math.cos(q),-r*Math.sin(q)]);}s+=polyline(v,pts,`stroke='#dc2626' stroke-width='`+(r===1?2.5:1)+`' opacity='.6'`);}return s;})();
+  b+=dot(v,0,0,6,'#dc2626');
+  b+=txt(v,-1.15,1.12,'Φ-plane: angle παp = '+f2(deg(ang*p),0)+'° (p = '+f2(p,2)+')',0,0,'#6b7280',13);
+  if(S2.refl&&flat) b+=txt(v,-1.15,-1.08,'reflected copy (lower half-disc): Ψ extends across the real axis',0,0,'#dc2626',12);
+  $('p2').innerHTML=svgWrap(W,H,b);
+  $('av').textContent=f2(al,2)+' ('+f2(deg(ang),0)+'°)'; $('tv').textContent=f2(S2.t,2);
+  $('flat').textContent=flat?'The corner is now a straight edge (π): Schwarz reflection applies.':'Increase the morph slider to 1 to flatten the corner to π.';
+}
+
+/* ---------- Part 3 ---------- */
+const S3={key:'tri',R:4,th:70};
+function render3(){
+  const pr=PRESETS[S3.key], P=mkPoly(pr.alpha,pr.xs), R=S3.R, th=S3.th*PI/180;
+  const zx=R*Math.cos(th), zy=R*Math.sin(th);
+  const ux=-zx/(R*R), uy=zy/(R*R);
+  const W=520,H=300, v=view(-13,13,-1,13,W,H,8);
+  let a=`<line x1='0' x2='`+W+`' y1='`+v.Y(0)+`' y2='`+v.Y(0)+`' stroke='#6b7280' stroke-width='2'/>`;
+  const arc=[]; for(let i=0;i<=80;i++){const q=PI*i/80;arc.push([R*Math.cos(q),R*Math.sin(q)]);}
+  a+=`<polygon fill='#fee2e2' opacity='.7' points='`+arc.map(q=>pt(v,q[0],q[1])).join(' ')+' '+pt(v,-13,0)+' '+pt(v,-13,13)+' '+pt(v,13,13)+' '+pt(v,13,0)+`'/>`;
+  a+=polyline(v,arc,`stroke='#dc2626' stroke-width='2.5'`);
+  P.xs.forEach((p,k)=>{a+=dot(v,p,0,5,COL[k])+txt(v,p,0,'x'+SUB[k],-4,-10,COL[k],12);});
+  a+=dot(v,zx,zy,7,'#2563eb')+txt(v,zx,zy,'z',9,-8,'#2563eb',14)+txt(v,-12.8,12.2,'z-plane: |z| > R (shaded) is the neighbourhood of ∞',0,0,'#6b7280',12);
+  $('z3').innerHTML=svgWrap(W,H,a);
+  const W2=380,H2=300, u=view(-1.05,1.05,-0.1,1.05,W2,H2,10);
+  let b=`<line x1='0' x2='`+W2+`' y1='`+u.Y(0)+`' y2='`+u.Y(0)+`' stroke='#6b7280' stroke-width='2'/>`;
+  const r=1/R, ca=[[0,0]]; for(let i=0;i<=80;i++){const q=PI*i/80;ca.push([r*Math.cos(q),r*Math.sin(q)]);}
+  b+=`<polygon fill='#fee2e2' opacity='.9' stroke='#dc2626' stroke-width='2' points='`+ca.map(q=>pt(u,q[0],q[1])).join(' ')+`'/>`;
+  b+=dot(u,0,0,6,'#6b7280')+txt(u,0,0,'u = 0 (∞)',-30,18,'#6b7280',13)+dot(u,ux,uy,7,'#2563eb')+txt(u,ux,uy,'u',9,-8,'#2563eb',14);
+  b+=txt(u,-1.02,1.0,'u-plane: u = −1/z, still in the upper half-plane',0,0,'#6b7280',12);
+  $('u3').innerHTML=svgWrap(W2,H2,b);
+  const fp=fprime(P,zx,zy), mod=Math.exp(fp[3]), g=mod*Math.pow(R,1+P.an);
+  $('p3').innerHTML='<table><tr><th>quantity</th><th>value</th></tr>'+
+   '<tr><td>z = R e<sup>iθ</sup></td><td>'+f2(zx,2)+' + '+f2(zy,2)+'i</td></tr>'+
+   '<tr><td>u = −1/z</td><td>'+f2(ux,3)+' + '+f2(uy,3)+'i (|u| = '+f2(1/R,3)+', Im u &gt; 0)</td></tr>'+
+   '<tr><td>αₙ (angle at wₙ = F(∞))</td><td>'+f2(P.an,3)+'</td></tr>'+
+   '<tr><td>|F′(z)|</td><td>'+mod.toExponential(3)+'</td></tr>'+
+   '<tr><td>|F′(z)|·|z|<sup>1+αₙ</sup></td><td><b>'+f2(g,4)+'</b> (bounded; tends to 1 as R grows)</td></tr></table>';
+  $('rv').textContent=f2(R,1); $('thv').textContent=f2(S3.th,0)+'°';
+}
+
+/* ---------- wiring ---------- */
+function fillSelect(id,cur){const el=$(id);el.innerHTML=Object.keys(PRESETS).map(k=>`<option value='`+k+`'`+(k===cur?' selected':'')+'>'+PRESETS[k].name+'</option>').join('');}
+function showTab(n){
+  if(S1.timer){clearInterval(S1.timer);S1.timer=null;$('play').textContent='▶ Play sweep';}
+  for(let i=1;i<=3;i++){$('tab'+i).style.display=i===n?'block':'none';$('tb'+i).className=i===n?'on':'';}
+  if(n===1)render1(); if(n===2)render2(); if(n===3)render3();
+}
+function init(){
+  fillSelect('pre1',S1.key); fillSelect('pre3',S3.key); setup1();
+  $('pre1').addEventListener('change',e=>{S1.key=e.target.value;setup1();render1();});
+  $('xs').addEventListener('input',e=>{S1.x=+e.target.value;render1();});
+  $('ys').addEventListener('input',e=>{S1.sy=+e.target.value;render1();});
+  $('play').addEventListener('click',play1);
+  $('as').addEventListener('input',e=>{S2.alpha=+e.target.value;render2();});
+  $('ts').addEventListener('input',e=>{S2.t=+e.target.value;render2();});
+  $('refl').addEventListener('click',()=>{S2.refl=!S2.refl;if(S2.refl){S2.t=1;$('ts').value=1;}$('refl').textContent=S2.refl?'Remove reflection':'Apply Schwarz reflection';render2();});
+  $('pre3').addEventListener('change',e=>{S3.key=e.target.value;render3();});
+  $('rs').addEventListener('input',e=>{S3.R=+e.target.value;render3();});
+  $('ths').addEventListener('input',e=>{S3.th=+e.target.value;render3();});
+  for(let i=1;i<=3;i++)$('tb'+i).addEventListener('click',()=>showTab(i));
+  showTab(1);
+}
+
+init();
+</script>
+</body></html>
