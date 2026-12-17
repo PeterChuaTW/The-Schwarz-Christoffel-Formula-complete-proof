@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Stage 0 — Schwarz–Christoffel</title>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css'>
+<link rel='stylesheet' href='style.css'>
+<script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js'></script>
+<script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js'></script>
+<script defer src='math.js'></script>
+</head><body><div class='wrap'>
+<header><h1>The Schwarz–Christoffel Formula</h1><div class='sub'>Stage 0 — Existence and normalization</div></header>
+<nav><a href='index.html'>Theorem</a><a href='stage0.html'>Stage 0</a><a href='stage1.html'>Stage 1</a><a href='stage2.html'>Stage 2</a><a href='stage3.html'>Stage 3</a><a href='example.html'>Example</a><a href='overview.html'>Overview</a><a href='faq.html'>FAQ</a><a href='refs.html'>References</a></nav>
+
+<h2 id='st0'>Stage 0 — Existence and normalization</h2>
+<div class='proof'>
+<p><b>Riemann mapping.</b> $P$ is a simply connected proper open subset of $\mathbb C$, so there is a biholomorphism $\tilde F_0:\mathbb H\to P$.</p>
+<p><b>Carathéodory.</b> Because $P$ is a Jordan domain, $\tilde F_0$ extends uniquely to a homeomorphism $\mathbb H\cup\mathbb R\cup\{\infty\}\to\overline P$, preserving the boundary orientation: traversing $\mathbb R$ from $-\infty$ to $+\infty$ corresponds to traversing $\partial P$ counterclockwise.</p>
+<p><em>Why orientation is preserved (sketch).</em> For an interior point $w_0\in P$ and the positively oriented boundary $\gamma_R$ of the half-disc $\{|z|\lt R,\ \operatorname{Im}z>0\}$, the argument principle gives
+$$\frac1{2\pi i}\oint_{\tilde F_0\circ\gamma_R}\frac{dw}{w-w_0}=\#\{z:\ \tilde F_0(z)=w_0\}=1\quad(R\text{ large}),$$
+so $\tilde F_0\circ\gamma_R$ winds once counterclockwise around $w_0$. Letting $R\to\infty$, $\tilde F_0(x)$ runs once around $\partial P$ counterclockwise as $x$ increases. Consequently, once the vertices are labelled counterclockwise, the prevertices automatically occur in increasing order: this is a <em>consequence</em>, not an extra assumption.</p>
+<p><b>Normalization by $\operatorname{Aut}(\mathbb H)$.</b> Let $p_n=\tilde F_0^{-1}(w_n)\in\mathbb R\cup\{\infty\}$. If $p_n\ne\infty$, put $T(z)=p_n-1/z$. Since $\operatorname{Im}(-1/z)=\operatorname{Im}z/|z|^2>0$, $T\in\operatorname{Aut}(\mathbb H)$; it satisfies $T(\infty)=p_n$ and preserves orientation of $\mathbb R$. Then $F:=\tilde F_0\circ T$ satisfies $F(\infty)=w_n$, and the real points $x_1\lt\dots\lt x_{n-1}$ in order map to $w_1,\dots,w_{n-1}$. (If $p_n=\infty$ take $F=\tilde F_0$.) Thus the hypotheses of Theorem 1 can always be met.</p>
+</div>
+<div class='box warn'><b>Remark (local corner model).</b> A right-angle corner ($\alpha=1/2$) contributes a factor $(z-x)^{-1/2}$ to $F'$. For instance $F(z)=\sqrt z=\sqrt r\,e^{i\varphi/2}$ ($0\lt \varphi\lt \pi$) maps $\mathbb H$ onto the first quadrant, with $F'(z)=\tfrac12 z^{-1/2}$. The first quadrant is unbounded, so this is only a <em>local</em> corner model, not an instance of the bounded-polygon theorem.</div>
+<div class='pager'><a href='index.html'>← Theorem</a><a href='stage1.html'>Stage 1 →</a></div>
+</div></body></html>

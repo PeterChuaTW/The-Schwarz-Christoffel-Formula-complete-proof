@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Overview — Schwarz–Christoffel</title>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css'>
+<link rel='stylesheet' href='style.css'>
+<script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js'></script>
+<script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js'></script>
+<script defer src='math.js'></script>
+</head><body><div class='wrap'>
+<header><h1>The Schwarz–Christoffel Formula</h1><div class='sub'>Overview of the chain of ideas</div></header>
+<nav><a href='index.html'>Theorem</a><a href='stage0.html'>Stage 0</a><a href='stage1.html'>Stage 1</a><a href='stage2.html'>Stage 2</a><a href='stage3.html'>Stage 3</a><a href='example.html'>Example</a><a href='overview.html'>Overview</a><a href='faq.html'>FAQ</a><a href='refs.html'>References</a></nav>
+
+<h2 id='overview'>Overview of the chain of ideas</h2>
+<table>
+<tr><th>Stage / step</th><th>Input</th><th>Action</th><th>Output</th></tr>
+<tr><td>0</td><td>Riemann mapping, Carathéodory</td><td>Compose with $T(z)=p_n-1/z$</td><td>$F:\mathbb H\to P$ with $F(\infty)=w_n$, ordered prevertices</td></tr>
+<tr><td>1</td><td>Corner geometry at $w_j$</td><td>Straighten with $\psi_j=(\cdot)^{1/\alpha_j}$, reflect</td><td>$F'=(z-x_j)^{\alpha_j-1}h_j$, $h_j\ne0$</td></tr>
+<tr><td>2.1</td><td>$F$ maps $I_j$ onto a straight side</td><td>Rotate, then reflect across $I_j$</td><td>$F'(x)=|F'(x)|e^{i\theta_j}\ne0$; $\theta_{j+1}\equiv\theta_j+\pi(1-\alpha_j)$</td></tr>
+<tr><td>2.2</td><td>$\theta_j$ and the turning angles</td><td>Build $G=F'\prod(z-x_k)^{1-\alpha_k}$, compute $\arg G$</td><td>Jumps cancel: $\arg G\equiv\theta_n$ on all $I_j$, so $\tilde G>0$ on $\mathbb R$</td></tr>
+<tr><td>2.3</td><td>$\tilde G>0$ on $\mathbb R$; Lemma 1</td><td>Reflect, then remove the punctures $x_j$</td><td>$\tilde G$ is entire</td></tr>
+<tr><td>3</td><td>$u=-1/z$, Lemma 1 at $w_n$, $\sum\alpha_j=n-2$</td><td>Bound $\tilde G$ near $\infty$; Liouville</td><td>$\tilde G$ constant, $F'=C\prod(z-x_j)^{\alpha_j-1}$, integrate</td></tr>
+</table>
+<div class='pager'><a href='example.html'>← Example</a><a href='faq.html'>FAQ →</a></div>
+</div></body></html>

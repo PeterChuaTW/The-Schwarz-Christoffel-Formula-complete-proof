@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>FAQ — Schwarz–Christoffel</title>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css'>
+<link rel='stylesheet' href='style.css'>
+<script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js'></script>
+<script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js'></script>
+<script defer src='math.js'></script>
+</head><body><div class='wrap'>
+<header><h1>The Schwarz–Christoffel Formula</h1><div class='sub'>Frequently asked questions</div></header>
+<nav><a href='index.html'>Theorem</a><a href='stage0.html'>Stage 0</a><a href='stage1.html'>Stage 1</a><a href='stage2.html'>Stage 2</a><a href='stage3.html'>Stage 3</a><a href='example.html'>Example</a><a href='overview.html'>Overview</a><a href='faq.html'>FAQ</a><a href='refs.html'>References</a></nav>
+
+<h2 id='faq'>Frequently asked questions</h2>
+<details><summary>Why is Lemma 1 stated on a full disc, not only on the half-disc?</summary>
+The function $h_j$ comes from the reflected map $\kappa_j$, which is holomorphic on the whole disc $D_{\delta_j}(x_j)$. This is exactly what makes $\tilde G=e^{-i\theta_n}h_j\prod_{k\ne j}(z-x_k)^{1-\alpha_k}$ bounded near $x_j$ in Step 2.3.</details>
+<details><summary>Why can we apply Lemma 1 at infinity?</summary>
+After $u=-1/z$ the point $\infty$ becomes the finite boundary point $u=0$, which $\tilde F$ sends to the vertex $w_n$ of angle $\pi\alpha_n$. Lemma 1 uses only the local geometry of the polygon at a vertex and the boundary behaviour of the map, so it applies verbatim.</details>
+<details><summary>Why does the exponent sum equal $1+\alpha_n$?</summary>
+Because $\sum_{j=1}^n\alpha_j=n-2$ (angle sum of an $n$-gon is $(n-2)\pi$), $\sum_{j=1}^{n-1}(1-\alpha_j)=(n-1)-(n-2-\alpha_n)=1+\alpha_n$. This is exactly the decay rate $|z|^{-1-\alpha_n}$ of $|F'|$ at infinity, so the two powers of $|z|$ cancel in $|\tilde G|$.</details>
+<details><summary>Why construct $G$ at all?</summary>
+$F'$ has a fractional-power singularity at every $x_j$ and its argument jumps at every $x_j$. Multiplying by the opposite powers removes both problems, and the theorem becomes “$G$ is constant”.</details>
+<details><summary>Why is the exponent exactly $1-\alpha_k$?</summary>
+It is the negative of the corner-lemma exponent $\alpha_k-1$, so the singularity cancels; and $\arg(x-x_k)^{1-\alpha_k}$ drops by exactly $\pi(1-\alpha_k)$ across $x_k$, which is the amount $\arg F'$ increases.</details>
+<details><summary>What does “the direction is fixed” mean, and why positive?</summary>
+For real $x$, the complex numbers $G(x)$ all point the same way, $e^{i\theta_n}$. Their lengths are positive products of positive numbers; rotating by $e^{-i\theta_n}$ leaves positive real numbers.</details>
+<details><summary>Why is $\theta_n$ the natural reference?</summary>
+On $I_n$ no $x_k$ lies to the right of $x$, so the sum in $\varphi_n$ is empty and $\varphi_n=\theta_n$. By Claim 2.2 all the numbers $e^{i\varphi_j}$ are equal, so any other $j$ would give the same rotation; $\theta_n$ is chosen only because the sum is empty there, which makes it the easiest to write down.</details>
+<details><summary>Why are reflection and removable singularities both needed?</summary>
+Reflection gives a function on $\mathbb C\setminus\{x_j\}$ but says nothing at the punctures. Riemann's theorem fills them, using the boundedness that comes from the cancellation of powers. Only an entire function can be fed to Liouville.</details>
+<details><summary>Why does $F'\prod(z-x_k)^{1-\alpha_k}\equiv C$ give the formula?</summary>
+Dividing by the (nonvanishing) factors gives $F'(z)=C\prod_k(z-x_k)^{\alpha_k-1}$ on $\mathbb H$. Here $C\ne0$ because $F$ is injective, so $F'$ has no zeros. Since $\mathbb H$ is simply connected one integrates from $z_0$ to obtain $F(z)=A+C\int_{z_0}^z\prod_k(\zeta-x_k)^{\alpha_k-1}d\zeta$ with $A=F(z_0)$.</details>
+<details><summary>Why does $h_j$ in the corner lemma look like a product of the other factors?</summary>
+If the final formula holds, comparing it with $F'=(z-x_j)^{\alpha_j-1}h_j$ near $x_j$ shows $h_j(z)=C\prod_{k\ne j}(z-x_k)^{\alpha_k-1}$. This is a consequence of the theorem, not an input to the proof.</details>
+<div class='pager'><a href='overview.html'>← Overview</a><a href='refs.html'>References →</a></div>
+</div></body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Stage 3 — Schwarz–Christoffel</title>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css'>
+<link rel='stylesheet' href='style.css'>
+<script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js'></script>
+<script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js'></script>
+<script defer src='math.js'></script>
+</head><body><div class='wrap'>
+<header><h1>The Schwarz–Christoffel Formula</h1><div class='sub'>Stage 3 — Behaviour at infinity, Liouville, integration</div></header>
+<nav><a href='index.html'>Theorem</a><a href='stage0.html'>Stage 0</a><a href='stage1.html'>Stage 1</a><a href='stage2.html'>Stage 2</a><a href='stage3.html'>Stage 3</a><a href='example.html'>Example</a><a href='overview.html'>Overview</a><a href='faq.html'>FAQ</a><a href='refs.html'>References</a></nav>
+
+<h2 id='st3'>Stage 3 — Behaviour at infinity, Liouville, integration</h2>
+<h3>Step 3.1 — The coordinate change $u=-1/z$</h3>
+<p>To examine $F$ near $\infty$ introduce $u=T(z)=-\dfrac1z$, i.e. $z=-\dfrac1u$. This belongs to $\operatorname{Aut}(\mathbb H)$: for $z=x+iy$ with $y>0$,
+$$\operatorname{Im}u=\operatorname{Im}\Big(\frac{-x+iy}{x^2+y^2}\Big)=\frac{y}{x^2+y^2}>0$$
+(omitting the minus sign would map $\mathbb H$ to the lower half-plane). Moreover $T(\infty)=0$ and $T$ preserves the orientation of $\mathbb R$ since $\dfrac{du}{dx}=\dfrac1{x^2}>0$. Define the biholomorphism $\tilde F:\mathbb H\to P$, $\tilde F(u):=F(-1/u)$. Its boundary extension sends the finite point $u=0$ to $w_n=F(\infty)$, a vertex of interior angle $\pi\alpha_n$.</p>
+
+<h3>Step 3.2 — Decay of $F'(z)$ as $z\to\infty$</h3>
+<p>Apply <a href='stage1.html'>Lemma 1</a> to $\tilde F$ at $u=0$: there are $\delta_0\gt 0$ and a holomorphic, nowhere-zero $h_\infty$ on $D_{\delta_0}(0)$ with
+$$\tilde F'(u)=u^{\alpha_n-1}h_\infty(u),\qquad u\in D^+_{\delta_0}(0).$$
+Let $M_1:=\max_{|u|\le\delta_0/2}|h_\infty(u)|\lt \infty$. Since $|u^{\alpha_n-1}|=|u|^{\alpha_n-1}$,
+$$|\tilde F'(u)|\le M_1|u|^{\alpha_n-1}\qquad(u\in\mathbb H,\ 0\lt |u|\le\delta_0/2).$$
+By the chain rule $\tilde F'(u)=F'(-1/u)\cdot u^{-2}$, i.e. $F'(z)=\dfrac1{z^2}\,\tilde F'\!\big(-\tfrac1z\big)$. Put $R_1:=2/\delta_0$. For $z\in\mathbb H$ with $|z|\ge R_1$ we have $|u|=1/|z|\le\delta_0/2$, hence
+$$|F'(z)|=\frac1{|z|^2}\Big|\tilde F'\big(-\tfrac1z\big)\Big|\le\frac{M_1}{|z|^2}\Big(\frac1{|z|}\Big)^{\alpha_n-1}=M_1|z|^{-1-\alpha_n}.$$</p>
+
+<h3>Step 3.3 — Exponent cancellation and global boundedness of $\tilde G$</h3>
+<p>Using $\sum_{j=1}^n\alpha_j=n-2$, the exponents in the product defining $G$ add up to
+$$\sum_{j=1}^{n-1}(1-\alpha_j)=(n-1)-(n-2-\alpha_n)=1+\alpha_n.$$
+Choose $R:=\max\{R_1,\,2\max_{1\le j\le n-1}|x_j|\}\gt 0$. For $|z|\ge R$ the triangle and reverse triangle inequalities give $\tfrac12|z|\le|z-x_j|\le\tfrac32|z|$ $(j=1,\dots,n-1)$. With $K_j:=\max\{(3/2)^{1-\alpha_j},(1/2)^{1-\alpha_j}\}$, which handles convex ($1-\alpha_j\ge0$) and concave ($1-\alpha_j\lt 0$) corners uniformly, we get $|z-x_j|^{1-\alpha_j}\le K_j|z|^{1-\alpha_j}$. Multiplying by the bound for $|F'|$: for $z\in\mathbb H$, $|z|\ge R$,
+$$|\tilde G(z)|=|F'(z)|\prod_{j=1}^{n-1}|z-x_j|^{1-\alpha_j}\le M_1|z|^{-1-\alpha_n}\Big(\prod_{j=1}^{n-1}K_j\Big)|z|^{1+\alpha_n}=M_1\prod_{j=1}^{n-1}K_j=:M.$$
+Now extend the bound to all of $\mathbb C$:</p>
+<ul>
+<li>for $z\in\mathbb R$ with $|z|\ge R$, continuity of the entire function $\tilde G$ gives $|\tilde G(z)|\le M$;</li>
+<li>for $z$ in the lower half-plane with $|z|\ge R$, reflection gives $|\tilde G(z)|=|\tilde G(\bar z)|\le M$;</li>
+<li>on the compact disc $|z|\le R$, continuity gives $M_0:=\max_{|z|\le R}|\tilde G(z)|\lt \infty$.</li>
+</ul>
+<p>Hence $|\tilde G(z)|\le\max\{M,M_0\}$ on $\mathbb C$: $\tilde G$ is a bounded entire function.</p>
+
+<h3>Step 3.4 — Liouville and integration</h3>
+<p>By Liouville's theorem $\tilde G$ is constant, so $G=e^{i\theta_n}\tilde G\equiv C$ for some $C\in\mathbb C$. Evaluating at any $z\in\mathbb H$: $F'(z)\ne0$ (as $F$ is biholomorphic) and $(z-x_j)^{1-\alpha_j}\ne0$ for each $j$, so $C\ne0$. Thus
+$$F'(z)=C\prod_{j=1}^{n-1}(z-x_j)^{\alpha_j-1},\qquad z\in\mathbb H.$$
+Because $\mathbb H$ is simply connected, integrating from a fixed $z_0\in\mathbb H$ along any piecewise smooth path in $\mathbb H$ is path-independent and gives
+$$F(z)=F(z_0)+C\int_{z_0}^{z}\prod_{j=1}^{n-1}(\zeta-x_j)^{\alpha_j-1}\,d\zeta=A+C\int_{z_0}^{z}\prod_{j=1}^{n-1}(\zeta-x_j)^{\alpha_j-1}\,d\zeta,$$
+which completes the proof of the Schwarz–Christoffel formula. <span class='qed'>∎</span></p>
+<div class='pager'><a href='stage2.html'>← Stage 2</a><a href='example.html'>Example →</a></div>
+</div></body></html>
