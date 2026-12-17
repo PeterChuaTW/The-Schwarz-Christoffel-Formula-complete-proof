@@ -45,13 +45,19 @@ footer{margin-top:50px;color:var(--mut);font-size:14px;border-top:1px solid #e5e
 <h2 id="setup">0. Setting and inputs</h2>
 <p>Let $\mathbb H=\{z:\operatorname{Im}z>0\}$ and let $P$ be a bounded simple polygon with vertices $w_1,\dots,w_n$ in counterclockwise order and interior angles $\pi\alpha_j$ ($0\lt \alpha_j\lt 2$, $\sum_{j=1}^n\alpha_j=n-2$). Let $F:\mathbb H\to P$ be a biholomorphism with continuous boundary extension satisfying
 $$F(x_j)=w_j\ (1\le j\le n-1),\qquad F(\infty)=w_n,\qquad x_1\lt \dots\lt x_{n-1}.$$
-Put $x_0=-\infty$, $x_n=+\infty$, $I_j=(x_{j-1},x_j)$ for $1\le j\le n$, and let $E_j$ be the side of $P$ with endpoints $w_{j-1},w_j$ (with $w_0:=w_n$). Then $F(I_j)=E_j$. The boundary of $P$ is traversed counterclockwise as $x$ runs over $\mathbb R$ from $-\infty$ to $+\infty$.</p>
+Continuity at $\infty$ is understood on the Riemann sphere: $F(z)\to w_n$ as $z\to\infty$ in $\overline{\mathbb H}$. Put $x_0=-\infty$, $x_n=+\infty$, $I_j=(x_{j-1},x_j)$ for $1\le j\le n$, and let $E_j$ be the side of $P$ with endpoints $w_{j-1},w_j$ (with $w_0:=w_n$). Then $F(I_j)=E_j$. The boundary of $P$ is traversed counterclockwise as $x$ runs over $\mathbb R$ from $-\infty$ to $+\infty$ (see the Remark below).</p>
+
+<div class="box warn"><b>Remark (orientation and ordering of the prevertices).</b>
+By Carathéodory's theorem $F$ extends to a homeomorphism $\overline{\mathbb H}\cup\{\infty\}\to\overline P$. This homeomorphism is <em>orientation preserving</em>: for an interior point $w_0\in P$ and the positively oriented boundary $\gamma_R$ of the half-disc $\{|z|<R,\ \operatorname{Im}z>0\}$, the argument principle gives
+$$\frac1{2\pi i}\oint_{F\circ\gamma_R}\frac{dw}{w-w_0}=\#\{z:\ F(z)=w_0\}=1\quad(R\text{ large}),$$
+so $F\circ\gamma_R$ winds once counterclockwise around $w_0$. Letting $R\to\infty$, the point $F(x)$ runs once around $\partial P$ counterclockwise as $x$ increases from $-\infty$ to $+\infty$. Consequently, if the vertices are labelled counterclockwise and $F(\infty)=w_n$, the prevertices automatically satisfy $x_1<\dots<x_{n-1}$; this is a <em>consequence</em>, not an extra assumption. The statements "$F(I_j)=E_j$" and "the interior of $P$ lies to the left of $E_j$" below rest on this remark.</div>
 
 <p><b>Branch convention.</b> For $u\in\mathbb C\setminus\{0\}$ with $0\le \arg u\le\pi$ we set $u^{\beta}=\exp(\beta(\ln|u|+i\arg u))$. For $z\in\mathbb H$ we have $0\lt \arg(z-x_k)\lt \pi$, so every $(z-x_k)^{\beta}$ is holomorphic and nonvanishing on $\mathbb H$, and $[(z-x_k)^{\beta}]^{-1}=(z-x_k)^{-\beta}$.</p>
+<p><b>Boundary values.</b> All functions below ($F'$, $G$, $\tilde G$, $(z-x_k)^{\beta}$) are holomorphic on $\mathbb H$; their values at real points are always the <em>limits from $\mathbb H$</em>, i.e. $z\to x$ with $\operatorname{Im}z>0$. In particular, for real $x\ne x_k$ we get $(x-x_k)^{\beta}=|x-x_k|^{\beta}$ if $x>x_k$ (limit of $\arg$ is $0$) and $(x-x_k)^{\beta}=|x-x_k|^{\beta}e^{i\pi\beta}$ if $x\lt x_k$ (limit of $\arg$ is $\pi$). This is the convention used in the argument computation of Claim 2.2.</p>
 
 <div class="box"><b>Input from Stage 1 (corner lemma).</b> For each finite prevertex $x_j$ there are $\delta_j>0$ and a holomorphic, nowhere-zero function $h_j$ on the disc $D_{\delta_j}(x_j)$ such that
 $$F'(z)=(z-x_j)^{\alpha_j-1}\,h_j(z)\qquad\text{for } z\in D_{\delta_j}(x_j)\cap\mathbb H.$$
-This is <em>local</em>: only the factor of $x_j$ shows up, and the influence of the other prevertices is smooth and nonzero, so it hides inside $h_j$.</div>
+This is <em>local</em> and is part of the content of the Stage 1 lemma: that $h_j$ is holomorphic and zero-free across $x_j$ is proved there. It is not deduced from the final formula (that would be circular). Heuristically, the other prevertices contribute smooth nonzero factors, which are absorbed in $h_j$.</div>
 
 <div class="box ok"><b>Goal of Stage 2.</b> Define
 $$G(z)=F'(z)\prod_{k=1}^{n-1}(z-x_k)^{1-\alpha_k},\qquad z\in\mathbb H.$$
@@ -65,6 +71,11 @@ Show that there is $\theta_n\in\mathbb R$ such that $\tilde G:=e^{-i\theta_n}G$ 
 <p><b>Proof.</b> Let $e^{i\theta_j}=(w_j-w_{j-1})/|w_j-w_{j-1}|$ and define
 $$F_j(z)=e^{-i\theta_j}\big(F(z)-w_{j-1}\big).$$
 Then $F_j$ maps $I_j$ strictly increasingly onto $(0,|w_j-w_{j-1}|)\subset\mathbb R$ (the side $E_j$, rotated and translated onto the positive real axis). Since the boundary is traversed counterclockwise, the interior of $P$ lies to the <em>left</em> of $E_j$; after rotating by $e^{-i\theta_j}$, "left" means "above". Hence points of $\mathbb H$ near $I_j$ are mapped into $\mathbb H$.</p>
+<p><em>Justification of "points of $\mathbb H$ near $I_j$ are mapped into $\mathbb H$".</em>
+Fix $x_0\in I_j$. Then $F_j(x_0)$ is an <em>interior</em> point of the segment $(0,L)$, $L=|w_j-w_{j-1}|$, because $x_0\ne x_{j-1},x_j$. Since $P$ is a simple polygon, there is $r>0$ such that
+$$B_r(F_j(x_0))\cap F_j(P)=B_r(F_j(x_0))\cap\mathbb H,$$
+i.e. near an interior point of a side, the (rotated) polygon is exactly the half-disc on its left. By continuity of $F_j$ on $\mathbb H\cup I_j$ there is $\eta>0$ with $F_j\big(D_\eta(x_0)\cap\overline{\mathbb H}\big)\subset B_r(F_j(x_0))$. For $z\in D_\eta(x_0)\cap\mathbb H$ we have $F_j(z)\in F_j(P)\cap B_r=B_r\cap\mathbb H$, so $F_j(z)\in\mathbb H$.
+Hence $F_j$ is continuous on $D_\eta(x_0)\cap\overline{\mathbb H}$, holomorphic in the open upper half, and real-valued on $D_\eta(x_0)\cap\mathbb R$; these are exactly the hypotheses of the Schwarz reflection principle.</p>
 <p>By the Schwarz reflection principle, $F_j$ extends holomorphically across $I_j$ by $F_j(\bar z)=\overline{F_j(z)}$. The extension is injective on a neighbourhood of each point of $I_j$: it maps the upper half-neighbourhood into $\mathbb H$, the interval into $\mathbb R$, and the lower half-neighbourhood into the lower half-plane; these three target sets are pairwise disjoint, and $F_j$ is injective on each piece. A holomorphic injective function has non-vanishing derivative, so $F_j'(x)\ne0$ on $I_j$. Because $F_j$ is real-valued and strictly increasing on $I_j$, $F_j'(x)\ge 0$, hence $F_j'(x)>0$.</p>
 <p>Since $F'=e^{i\theta_j}F_j'$, we get $F'(x)=|F'(x)|e^{i\theta_j}$ with $|F'(x)|>0$. <span class="qed">∎</span></p>
 </div>
@@ -79,7 +90,7 @@ $$\theta_{j+1}\equiv\theta_j+\pi(1-\alpha_j)\pmod{2\pi},\qquad 1\le j\le n-1.\ta
 $$G(x)=\Big(|F'(x)|\prod_{k=1}^{n-1}|x-x_k|^{1-\alpha_k}\Big)\,e^{i\varphi_j},\qquad \varphi_j=\theta_j+\pi\sum_{k=j}^{n-1}(1-\alpha_k),$$
 where the sum is empty (equal to $0$) when $j=n$. Moreover $e^{i\varphi_j}=e^{i\theta_n}$ for every $j$.</div>
 <div class="proof">
-<p><b>Proof.</b> Fix $x\in I_j=(x_{j-1},x_j)$. For $k\le j-1$ we have $x>x_k$, so $\arg(x-x_k)=0$ and $(x-x_k)^{1-\alpha_k}=|x-x_k|^{1-\alpha_k}$. For $k\ge j$ we have $x\lt x_k$, so $\arg(x-x_k)=\pi$ and $(x-x_k)^{1-\alpha_k}=|x-x_k|^{1-\alpha_k}e^{i\pi(1-\alpha_k)}$. Multiplying by $F'(x)=|F'(x)|e^{i\theta_j}$ gives the displayed formula. The bracket is a product of positive numbers, so $\varphi_j$ is the argument of $G(x)$.</p>
+<p><b>Proof.</b> Fix $x\in I_j=(x_{j-1},x_j)$. For $k\le j-1$ we have $x>x_k$, so $\arg(x-x_k)=0$ and $(x-x_k)^{1-\alpha_k}=|x-x_k|^{1-\alpha_k}$. For $k\ge j$ we have $x\lt x_k$, so $\arg(x-x_k)=\pi$ and $(x-x_k)^{1-\alpha_k}=|x-x_k|^{1-\alpha_k}e^{i\pi(1-\alpha_k)}$ (boundary values from $\mathbb H$, as in the Boundary values convention). Multiplying by $F'(x)=|F'(x)|e^{i\theta_j}$ gives the displayed formula. The bracket is a product of positive numbers, so $\varphi_j$ is the argument of $G(x)$.</p>
 <p>Now compare consecutive intervals. Using (2.1),
 $$\varphi_{j+1}-\varphi_j=(\theta_{j+1}-\theta_j)-\pi(1-\alpha_j)\equiv\pi(1-\alpha_j)-\pi(1-\alpha_j)=0\pmod{2\pi}.$$
 Thus $e^{i\varphi_j}$ does not depend on $j$. For $j=n$ the sum is empty, so $\varphi_n=\theta_n$ and therefore $e^{i\varphi_j}=e^{i\theta_n}$ for all $j$. <span class="qed">∎</span></p>
@@ -129,13 +140,18 @@ Reflection treats every real point except the prevertices; each $x_j$ is still a
 </figure>
 
 <h3>(b) The prevertices are removable</h3>
-<div class="box"><b>Claim 2.3.</b> For every $j\in\{1,\dots,n-1\}$ the function $\tilde G$ is bounded on some punctured disc $0\lt |z-x_j|\lt \rho_j$. Hence $x_j$ is a removable singularity.</div>
+<div class="box"><b>Claim 2.3.</b> For every $j\in\{1,\dots,n-1\}$ there is $\rho_j>0$ such that $\tilde G$ is bounded on the punctured disc $0\lt |z-x_j|\lt \rho_j$. Hence $x_j$ is a removable singularity.</div>
 <div class="proof">
-<p><b>Proof.</b> Fix $j$. Shrink $\delta_j$ from Stage 1 so that $x_k\notin D_{\delta_j}(x_j)$ for all $k\ne j$ and put $\rho_j=\delta_j$. For $z\in D^+:=D_{\rho_j}(x_j)\cap\mathbb H$, substituting the corner lemma into the definition of $\tilde G$,
+<p><b>Proof.</b> Fix $j$. Choose $0\lt r_j\lt \delta_j$ so small that $x_k\notin\overline{D_{r_j}(x_j)}$ for all $k\ne j$, put $D=D_{r_j}(x_j)$ and $\rho_j=r_j/2$. Since $\overline D\subset D_{\delta_j}(x_j)$, the function $h_j$ is holomorphic, hence continuous and bounded, on $\overline D$.</p>
+<p><em>The factors $(z-x_k)^{1-\alpha_k}$, $k\ne j$, are holomorphic on all of $D$ (not only on $D\cap\mathbb H$).</em>
+Fix $k\ne j$. The disc $D$ is simply connected and $z-x_k$ has no zero in $D$, so there is a holomorphic logarithm $L_k$ of $z-x_k$ on $D$. On the connected set $D\cap\mathbb H$ both $L_k$ and $\ln|z-x_k|+i\arg(z-x_k)$ (with $0\lt \arg\lt \pi$) are logarithms of $z-x_k$, so they differ by a constant $2\pi i m$; replacing $L_k$ by $L_k-2\pi i m$ we may assume they coincide on $D\cap\mathbb H$. Then
+$$E_k(z):=\exp\big((1-\alpha_k)L_k(z)\big)$$
+is holomorphic on $D$ and equals $(z-x_k)^{1-\alpha_k}$ on $D\cap\mathbb H$. On the real points of $D$ it agrees with the boundary values from $\mathbb H$ used in Claim 2.2: since $x_k\notin D$, all real points of $D$ lie on one side of $x_k$, and by continuity $\operatorname{Im}L_k=\arg(x-x_k)$ equals $0$ (if $x>x_k$) or $\pi$ (if $x\lt x_k$).</p>
+<p>For $z\in D\cap\mathbb H$, substituting the corner lemma into the definition of $\tilde G$,
 $$\tilde G(z)=e^{-i\theta_n}\,(z-x_j)^{\alpha_j-1}h_j(z)\,(z-x_j)^{1-\alpha_j}\prod_{k\ne j}(z-x_k)^{1-\alpha_k}.$$
 Both powers of $(z-x_j)$ use the same branch $0\lt \arg\lt \pi$, so $(z-x_j)^{\alpha_j-1}(z-x_j)^{1-\alpha_j}=1$ and
-$$\tilde G(z)=e^{-i\theta_n}\,h_j(z)\prod_{k\ne j}(z-x_k)^{1-\alpha_k}.$$
-The right-hand side is holomorphic on the whole disc $D_{\rho_j}(x_j)$ (shrinking $\rho_j$ if necessary so that $h_j$ is continuous on the closed disc), because $x_k\notin D_{\rho_j}(x_j)$ for $k\ne j$. Hence it is bounded there, say by $M_j$. In particular $|\tilde G|\le M_j$ on $D^+$ and on the real points of the punctured disc (by continuity of the right-hand side).</p>
+$$\tilde G(z)=R_j(z):=e^{-i\theta_n}\,h_j(z)\prod_{k\ne j}E_k(z).$$
+The function $R_j$ is holomorphic on $D$, hence bounded on $\overline{D_{\rho_j}(x_j)}$ by some $M_j$. Thus $|\tilde G|\le M_j$ on $D_{\rho_j}(x_j)\cap\mathbb H$, and also at the real points of the punctured disc, where $\tilde G=R_j$ by continuity.</p>
 <p>For $z$ in the lower half of the punctured disc, reflection gives $|\tilde G(z)|=|\tilde G(\bar z)|\le M_j$. So $\tilde G$ is bounded on $0\lt |z-x_j|\lt \rho_j$, and by Riemann's removable singularity theorem it extends holomorphically to $x_j$. <span class="qed">∎</span></p>
 </div>
 
@@ -161,11 +177,11 @@ It is the negative of the corner-lemma exponent $\alpha_k-1$, so the singularity
 <details><summary>What does "the direction is fixed" mean, and why positive?</summary>
 For real $x$, the complex numbers $G(x)$ all point the same way, $e^{i\theta_n}$. Their lengths are positive products of positive numbers; rotating by $e^{-i\theta_n}$ leaves positive real numbers.</details>
 <details><summary>Why is $\theta_n$ the natural reference?</summary>
-On $I_n$ no $x_k$ lies to the right of $x$, so the sum in $\varphi_n$ is empty and $\varphi_n=\theta_n$. Any other $\theta_j$ would also work after adjusting by the corresponding constant.</details>
+On $I_n$ no $x_k$ lies to the right of $x$, so the sum in $\varphi_n$ is empty and $\varphi_n=\theta_n$. By Claim 2.2 all the numbers $e^{i\varphi_j}$ are equal, so any other $j$ would give the same rotation; $\theta_n$ is chosen only because the sum is empty there, which makes it the easiest to write down.</details>
 <details><summary>Why are reflection and removable singularities both needed?</summary>
 Reflection gives a function on $\mathbb C\setminus\{x_j\}$ but says nothing at the punctures. Riemann's theorem fills them, using the boundedness that comes from the cancellation of powers. Only an entire function can be fed to Liouville.</details>
 <details><summary>Why does $F'\prod(z-x_k)^{1-\alpha_k}\equiv C$ give the formula?</summary>
-Dividing by the (nonvanishing) factors gives $F'(z)=C\prod_k(z-x_k)^{\alpha_k-1}$ on $\mathbb H$; since $\mathbb H$ is simply connected one integrates from $z_0$ to obtain $F(z)=A+C\int_{z_0}^z\prod_k(\zeta-x_k)^{\alpha_k-1}d\zeta$ with $A=F(z_0)$.</details>
+Dividing by the (nonvanishing) factors gives $F'(z)=C\prod_k(z-x_k)^{\alpha_k-1}$ on $\mathbb H$. Here $C\neq0$ because $F$ is injective, so $F'$ has no zeros. Since $\mathbb H$ is simply connected one integrates from $z_0$ to obtain $F(z)=A+C\int_{z_0}^z\prod_k(\zeta-x_k)^{\alpha_k-1}d\zeta$ with $A=F(z_0)$.</details>
 <details><summary>Why does $h_j$ in the corner lemma look like a product of the other factors?</summary>
 If the final formula holds, comparing it with $F'=(z-x_j)^{\alpha_j-1}h_j$ near $x_j$ shows $h_j(z)=C\prod_{k\neq j}(z-x_k)^{\alpha_k-1}$. This is a consequence of the theorem, not an input to the proof.</details>
 
