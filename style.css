@@ -16,8 +16,8 @@ table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}
 th,td{border:1px solid #d1d5db;padding:7px 10px;vertical-align:top}th{background:var(--box);text-align:left}
 details{background:var(--box);border-radius:8px;padding:8px 16px;margin:10px 0}
 summary{cursor:pointer;font-weight:600}
-svg{max-width:100%;height:auto;display:block;margin:12px auto}
-svg text{font-size:15px;fill:#1f2937}
+figure svg{max-width:100%;height:auto;display:block;margin:12px auto}
+figure svg text{font-size:15px;fill:#1f2937}
 .b{color:var(--c1)}.o{color:var(--c2)}.g{color:var(--c3)}
 footer{margin-top:50px;color:var(--mut);font-size:14px;border-top:1px solid #e5e7eb;padding-top:12px}
 .pager{display:flex;justify-content:space-between;margin-top:40px;font-weight:600}
