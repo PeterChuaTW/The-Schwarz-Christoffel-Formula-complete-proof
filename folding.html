@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Folding demo — Schwarz–Christoffel</title>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css'>
+<link rel='stylesheet' href='style.css'>
+<script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js'></script>
+<script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js'></script>
+<script defer src='math.js'></script>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0}
+.bar select,.bar button,.bar input[type=number]{font:inherit;font-size:15px;padding:4px 10px}
+.bar input[type=number]{width:70px}
+#s{width:100%;margin:6px 0}
+#cv{display:block;background:#fff;border:1px solid #ccc;border-radius:8px;max-width:100%;height:auto;margin:6px auto}
+#info{font-size:14px;color:#555;text-align:center}
+.sw{display:inline-block;width:22px;height:5px;border-radius:2px;vertical-align:middle;margin-right:4px}
+</style></head><body><div class='wrap'>
+<header><h1>The Schwarz–Christoffel Formula</h1><div class='sub'>Folding demo — deforming the half-plane into the polygon</div></header>
+<nav><a href='index.html'>Theorem</a><a href='stage0.html'>Stage 0</a><a href='stage1.html'>Stage 1</a><a href='stage2.html'>Stage 2</a><a href='stage3.html'>Stage 3</a><a href='example.html'>Example</a><a href='overview.html'>Overview</a><a href='faq.html'>FAQ</a><a href='refs.html'>References</a><a href='interactive.html'>Interactive</a><a href='folding.html'>Folding demo</a></nav>
+
+<h2>What this demo simulates</h2>
+<p>A Schwarz–Christoffel map $F:\mathbb H\to P$ is a conformal bijection of the upper half-plane onto a polygon, so it is hard to <em>see</em> how a flat half-plane turns into a polygon. This demo shows the deformation continuously. It draws the straight-line homotopy
+$$H_s(z)=(1-s)\,z+s\,F(z),\qquad 0\le s\le 1,$$
+applied to a square grid on the box $[-R,R]\times[0,R]\subset\overline{\mathbb H}$.</p>
+<ul>
+<li>At $s=0$ you see the original grid, $H_0(z)=z$.</li>
+<li>At $s=1$ you see its image $F(z)$: the checkerboard now fills the polygon and the real axis has become the boundary of $P$.</li>
+<li>In between, the real axis is bent gradually into the sides of the polygon and the yellow dots (the prevertices) slide to the vertices.</li>
+</ul>
+
+<div class='bar'>
+<select id='case'>
+<option value='1'>Case 1: ζ^(-1/2) → quadrant</option>
+<option value='2'>Case 2: ζ^(-1/2)(ζ−1)^(-1/2) → half-strip</option>
+<option value='3' selected>Case 3: branch points 0, 1, t → rectangle</option>
+</select>
+<label>t = <input type='number' id='tb' value='1.5' step='0.1' min='1.1'></label>
+<label>Range R <select id='rr'><option>3</option><option>5</option><option selected>10</option><option>20</option></select></label>
+<label><input type='checkbox' id='af' checked> Auto-zoom</label>
+<button id='play'>▶ Play</button>
+</div>
+<input type='range' id='s' min='0' max='1' step='0.001' value='0'>
+<div id='info'></div>
+<canvas id='cv' width='820' height='620'></canvas>
+
+<h2>Reading the picture</h2>
+<p>The coloured curves are the images of the real-axis intervals: <span class='sw' style='background:#1f4fff'></span>$(-\infty,0)$, <span class='sw' style='background:#18a018'></span>$(0,1)$, <span class='sw' style='background:#e02020'></span>$(1,t)$ in Case 3, <span class='sw' style='background:#d020d0'></span>$(t,\infty)$ in Case 3. In Case 2 the red curve is $(1,\infty)$, and in Case 1 it is $(0,\infty)$. The yellow dots are the prevertices $0$, $1$, $t$. The two grid colours only make the cells easy to follow.</p>
+<p>Each $H_s$ is holomorphic, being a sum of holomorphic functions, but nothing guarantees that it is one-to-one for $0\lt s\lt 1$, so cells may overlap in the intermediate pictures. Only $s=0$ and $s=1$ are conformal bijections onto their images.</p>
+
+<h2>The three cases</h2>
+<table>
+<tr><th>Case</th><th>$F'(\zeta)$</th><th>Image of $\mathbb H$</th></tr>
+<tr><td>1</td><td>$\tfrac12\,\zeta^{-1/2}$, so $F(z)=\sqrt z$</td><td>the first quadrant, an infinite wedge of opening $\pi/2$ at $0$</td></tr>
+<tr><td>2</td><td>$\tfrac14\,\zeta^{-1/2}(\zeta-1)^{-1/2}$</td><td>the half-strip $\{\operatorname{Re}w\gt0,\ -\pi/4\lt\operatorname{Im}w\lt0\}$, with right angles at $F(0)$ and $F(1)$</td></tr>
+<tr><td>3</td><td>$\tfrac18\,\big[\zeta(\zeta-1)(\zeta-t)\big]^{-1/2}$</td><td>a rectangle with vertices $F(0),F(1),F(t),F(\infty)$; for $t=1.5$ the sides are about $0.41\times0.35$</td></tr>
+</table>
+<p>In every case the exponents are $\alpha_k-1=-\tfrac12$, so every corner is a right angle. In Case 3 the position of the prevertex $t$ decides the aspect ratio of the rectangle: change $t$ and watch the sides change.</p>
+
+<h2>How it is computed</h2>
+<p>For $z\in\mathbb H$ the demo evaluates $F(z)=c\,z\int_0^1 g(\tau z)\,d\tau$ along the straight segment from $0$ to $z$, using 16-point Gauss–Legendre quadrature on panels. A smoothstep change of variable $u=3v^2-2v^3$ removes the inverse-square-root singularities at the endpoints. The principal square root is used throughout $\mathbb H$, which fixes one consistent branch of the integrand. For a real point $x\ge1$ the straight segment would run through the singular points $1$ and $t$, so the integral is taken along the upper semicircle with diameter $[0,x]$ instead. The constant $c=\tfrac12,\tfrac14,\tfrac18$ only sets the overall scale of the picture.</p>
+
+<div class='pager'><a href='interactive.html'>← Interactive</a><span></span></div>
+</div>
+<script>
+
+const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const div=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+const csqrt=a=>{const r=Math.hypot(a[0],a[1]);if(r===0)return[0,0];
+ let re=Math.sqrt((r+a[0])/2),im=Math.sqrt(Math.max(0,(r-a[0])/2));
+ if(a[1]<0)im=-im; if(a[1]===0&&a[0]<0)im=Math.abs(im); return[re,im]};
+const GL=(()=>{const n=16,x=[],w=[];for(let i=0;i<n;i++){let z=Math.cos(Math.PI*(i+.75)/(n+.5)),pp;
+ for(let k=0;k<100;k++){let p1=1,p2=0;for(let j=0;j<n;j++){const p3=p2;p2=p1;p1=((2*j+1)*z*p2-j*p3)/(j+1)}
+ pp=n*(z*p1-p2)/(z*z-1);const z1=z;z=z1-p1/pp;if(Math.abs(z-z1)<1e-15)break}
+ x.push(z);w.push(2/((1-z*z)*pp*pp))}return{x,w}})();
+function integ(f,a,b,panels=8){let sr=0,si=0;const h=1/panels;
+ for(let p=0;p<panels;p++){const lo=p*h;for(let i=0;i<GL.x.length;i++){
+  const v=lo+h*(GL.x[i]+1)/2, wt=GL.w[i]*h/2;
+  const u=3*v*v-2*v*v*v, du=6*v*(1-v);
+  const val=f(a+(b-a)*u);sr+=wt*du*(b-a)*val[0];si+=wt*du*(b-a)*val[1]}}
+ return[sr,si]}
+let C=1,T=1.5;
+function g(zeta){
+ if(C===1) return div([1,0],csqrt(zeta));
+ const s0=csqrt(zeta),s1=csqrt([zeta[0]-1,zeta[1]]);
+ let d=mul(s0,s1);
+ if(C===3){d=mul(d,csqrt([zeta[0]-T,zeta[1]]))}
+ return div([1,0],d)}
+function F(z){
+ const c=[0.5,0.25,0.125][C-1],tol=1e-12;
+ if(Math.hypot(z[0],z[1])<tol)return[0,0];
+ if(C>1&&Math.abs(z[1])<tol&&z[0]>=1-tol){const x=z[0];
+  const I=integ(t=>{const zeta=[x/2*(1+Math.cos(t)),x/2*Math.sin(t)];
+   return mul(g(zeta),[-x/2*Math.sin(t),x/2*Math.cos(t)])},Math.PI,0,12);
+  return[c*I[0],c*I[1]]}
+ const I=integ(t=>g([t*z[0],t*z[1]]),0,1,8);
+ const r=mul(z,I);return[c*r[0],c*r[1]]}
+
+
+let R=10, STEP=0.5;
+let xs,ys,FV,view;
+function build(){
+ C=+document.getElementById('case').value;R=+document.getElementById('rr').value;STEP=R<=5?0.25:0.5;T=+document.getElementById('tb').value;
+ document.getElementById('tb').disabled=(C!==3);
+ xs=[];ys=[];for(let x=-R;x<=R+1e-9;x+=STEP)xs.push(x);for(let y=0;y<=R+1e-9;y+=STEP)ys.push(y);
+ FV=ys.map(y=>xs.map(x=>F([x,y])));
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+ const ext=(a,b)=>{x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b)};
+ ys.forEach((y,j)=>xs.forEach((x,i)=>{ext(x,y);ext(FV[j][i][0],FV[j][i][1])}));
+ view=[x0-.3,x1+.3,y0-.3,y1+.3];draw()}
+function pos(i,j,s){const f=FV[j][i];return[(1-s)*xs[i]+s*f[0],(1-s)*ys[j]+s*f[1]]}
+function draw(){
+ const s=+document.getElementById('s').value,cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+ const W=cv.width,H=cv.height;
+ let [x0,x1,y0,y1]=view;
+ if(document.getElementById('af').checked){x0=1e9;x1=-1e9;y0=1e9;y1=-1e9;
+  for(let j=0;j<ys.length;j++)for(let i=0;i<xs.length;i++){const q=pos(i,j,s);
+   x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
+  const m=0.08*Math.max(x1-x0,y1-y0,1e-6);x0-=m;x1+=m;y0-=m;y1+=m}
+ const sc=Math.min(W/(x1-x0),H/(y1-y0));
+ const ox=(W-sc*(x1-x0))/2,oy=(H-sc*(y1-y0))/2;
+ const P=p=>[ox+(p[0]-x0)*sc,H-oy-(p[1]-y0)*sc];
+ ctx.clearRect(0,0,W,H);
+ ctx.strokeStyle='#eee';ctx.lineWidth=1;ctx.beginPath();
+ const o=P([0,0]);ctx.moveTo(0,o[1]);ctx.lineTo(W,o[1]);ctx.moveTo(o[0],0);ctx.lineTo(o[0],H);ctx.strokeStyle='#bbb';ctx.stroke();
+ for(let j=0;j<ys.length-1;j++)for(let i=0;i<xs.length-1;i++){
+  const q=[pos(i,j,s),pos(i+1,j,s),pos(i+1,j+1,s),pos(i,j+1,s)].map(P);
+  ctx.beginPath();q.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
+  ctx.fillStyle=((i+j)%2)?'#dbe9f7':'#f7e6d3';ctx.fill();ctx.strokeStyle='#888';ctx.lineWidth=.5;ctx.stroke()}
+ const segs=C===1?[[-1e9,0,'#1f4fff'],[0,1e9,'#e02020']]:
+  C===2?[[-1e9,0,'#1f4fff'],[0,1,'#18a018'],[1,1e9,'#e02020']]:
+  [[-1e9,0,'#1f4fff'],[0,1,'#18a018'],[1,T,'#e02020'],[T,1e9,'#d020d0']];
+ segs.forEach(([a,b,col])=>{ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=3;let first=true;
+  const lo=Math.max(a,-R),hi=Math.min(b,R),n=Math.max(2,Math.ceil((hi-lo)/0.05));
+  for(let k=0;k<=n;k++){const x=lo+(hi-lo)*k/n,f=F([x,0]);
+   const p=P([(1-s)*x+s*f[0],s*f[1]]);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.stroke()});
+ const bp=C===1?[0]:C===2?[0,1]:[0,1,T];
+ bp.forEach(x=>{const f=F([x,0]),p=P([(1-s)*x+s*f[0],s*f[1]]);
+  ctx.beginPath();ctx.arc(p[0],p[1],6,0,7);ctx.fillStyle='#ff0';ctx.fill();ctx.strokeStyle='#000';ctx.lineWidth=1.5;ctx.stroke()});
+ document.getElementById('info').textContent='s = '+s.toFixed(3)+(s===0?' (original z-plane)':s===1?' (image F(z))':'');
+}
+let timer=null;
+document.getElementById('s').addEventListener('input',draw);
+document.getElementById('case').addEventListener('change',build);document.getElementById('rr').addEventListener('change',build);document.getElementById('af').addEventListener('change',draw);
+document.getElementById('tb').addEventListener('change',build);
+document.getElementById('play').onclick=function(){
+ if(timer){clearInterval(timer);timer=null;this.textContent='▶ Play';return}
+ const sl=document.getElementById('s');if(+sl.value>=1)sl.value=0;this.textContent='⏸ Pause';
+ timer=setInterval(()=>{let v=+sl.value+0.01;if(v>=1){v=1;clearInterval(timer);timer=null;document.getElementById('play').textContent='▶ Play'}sl.value=v;draw()},40)};
+build();
+</script>
+</body></html>
