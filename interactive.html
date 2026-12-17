@@ -16,6 +16,9 @@
 .ctl input[type=range]{width:100%}
 .ctl select{font:inherit;padding:6px;border-radius:6px;border:1px solid #d1d5db;grid-column:2/4}
 .val{font-variant-numeric:tabular-nums;color:#4338ca;font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.pair figure{margin:0;min-width:0}
+@media(max-width:560px){.pair{grid-template-columns:1fr}}
 .note{background:#ecfdf5;border-left:4px solid #059669;border-radius:6px;padding:8px 14px;margin:10px 0}
 @media(max-width:640px){.ctl{grid-template-columns:1fr 90px}.ctl label{grid-column:1/-1}.ctl select{grid-column:1/-1}}
 </style></head><body><div class='wrap'>
@@ -35,8 +38,10 @@
 <div class='ctl'><label for='xs'>Horizontal position $x$</label><input id='xs' type='range' min='-3.5' max='3.5' step='0.01' value='-2.2'><span class='val' id='xv'></span></div>
 <div class='ctl'><label for='ys'>Height above the real axis $y$ (log scale)</label><input id='ys' type='range' min='0' max='1' step='0.005' value='0.6'><span class='val' id='yv'></span></div>
 <p><button id='play' class='btn go'>▶ Play sweep</button></p>
+<div class='pair'>
 <figure><div id='z1'></div></figure>
 <figure><div id='w1'></div></figure>
+</div>
 <div id='p1'></div>
 <div class='note'><b>What to look for.</b> Keep $y$ tiny and sweep $x$: the green arrow in the polygon stays parallel to one side and turns by $(1-\alpha_k)\pi$ exactly when $z$ passes $x_k$. This is the statement $\theta_{j+1}\equiv\theta_j+\pi(1-\alpha_j)$ of Step 2.1.</div>
 </div>
@@ -49,8 +54,10 @@
 <div class='ctl'><label for='ts'>Morph $w\mapsto w^{p}$, $p=1+(1/\alpha-1)t$</label><input id='ts' type='range' min='0' max='1' step='0.01' value='0'><span class='val' id='tv'></span></div>
 <p><button id='refl' class='btn go'>Apply Schwarz reflection</button></p>
 <p class='sub' id='flat'></p>
+<div class='pair'>
 <figure><div id='w2'></div></figure>
 <figure><div id='p2'></div></figure>
+</div>
 <details><summary>Derivation of $F'(z)=(z-x_j)^{\alpha-1}h(z)$</summary>
 <ol>
 <li>Let $\psi(z)=\Phi(F(z))=\big(e^{-i\theta}(F(z)-w_j)\big)^{1/\alpha}$. It maps a half-disc around $x_j$ into $\mathbb H$ and a real interval into $\mathbb R$.</li>
@@ -67,8 +74,10 @@
 <div class='ctl'><label for='pre3'>Polygon</label><select id='pre3'></select></div>
 <div class='ctl'><label for='rs'>Radius $R=|z|$</label><input id='rs' type='range' min='1.5' max='12' step='0.1' value='4'><span class='val' id='rv'></span></div>
 <div class='ctl'><label for='ths'>Angle $\theta$ of $z=Re^{i\theta}$</label><input id='ths' type='range' min='5' max='175' step='1' value='70'><span class='val' id='thv'></span></div>
+<div class='pair'>
 <figure><div id='z3'></div></figure>
 <figure><div id='u3'></div></figure>
+</div>
 <div id='p3'></div>
 <div class='note'><b>Why $\tilde G$ is bounded.</b> Near $\infty$, $|F'(z)|\le M|z|^{-1-\alpha_n}$, while $\prod_{k\lt n}|z-x_k|^{1-\alpha_k}\lesssim|z|^{\sum(1-\alpha_k)}=|z|^{1+\alpha_n}$. The powers cancel, which is the table row above staying bounded as $R$ grows. A bounded entire function is constant (Liouville).</div>
 </div>
@@ -166,7 +175,7 @@ function svgWrap(W,H,body){return `<svg viewBox='0 0 `+W+' '+H+`' width='100%' r
 
 /* ---------- Part 1 ---------- */
 const S1={key:'tri',x:-2.2,sy:0.6,timer:null};
-const yOf=()=>0.002*Math.pow(500,S1.sy);
+const yOf=()=>0.002*Math.pow(1000,S1.sy);
 function setup1(){
   const pr=PRESETS[S1.key];
   S1.P=mkPoly(pr.alpha,pr.xs);
@@ -183,21 +192,21 @@ function render1(){
   if(S1.curY!==y){S1.cur=buildLine(P,y);S1.curY=y;}
   const th=dArg(P,x,y), fp=fprime(P,x,y);
   /* z-plane */
-  const W=700,H=170, v=view(-3.6,3.6,-0.3,1.05,W,H,12);
+  const W=400,H=190, v=view(-3.6,3.6,-0.45,2.2,W,H,12);
   let s=`<line x1='0' x2='`+W+`' y1='`+v.Y(0)+`' y2='`+v.Y(0)+`' stroke='#6b7280' stroke-width='2'/>`;
   for(let k=-3;k<=3;k++) s+=txt(v,k,0,k,-3,16,'#6b7280',11);
   s+=`<line x1='0' x2='`+W+`' y1='`+v.Y(y)+`' y2='`+v.Y(y)+`' stroke='#9ca3af' stroke-dasharray='4 5'/>`;
   P.xs.forEach((p,k)=>{
     s+=polyline(v,[[p,0],[x,y]],`stroke='`+COL[k]+`' stroke-width='1.5' opacity='.7'`);
-    const r=0.28, N=24, arc=[]; for(let i=0;i<=N;i++){const a=th[k]*i/N;arc.push([p+r*Math.cos(a),r*Math.sin(a)]);}
+    const r=0.4, N=24, arc=[]; for(let i=0;i<=N;i++){const a=th[k]*i/N;arc.push([p+r*Math.cos(a),r*Math.sin(a)]);}
     s+=polyline(v,arc,`stroke='`+COL[k]+`' stroke-width='2.5'`);
     s+=dot(v,p,0,6,'#fff',`stroke='`+COL[k]+`' stroke-width='2.5'`)+txt(v,p,0,'x'+SUB[k],-6,-12,COL[k],14);
   });
   s+=dot(v,x,y,7,'#dc2626')+txt(v,x,y,'z',9,-8,'#dc2626',14);
-  s+=txt(v,-3.55,0.98,'z-plane (upper half-plane ℍ)',0,0,'#6b7280',13);
+  s+=txt(v,-3.55,2.1,'z-plane (upper half-plane ℍ)',0,0,'#6b7280',13);
   $('z1').innerHTML=svgWrap(W,H,s);
   /* w-plane */
-  const B=S1.B, W2=420,H2=330, u=view(B[0],B[1],B[2],B[3],W2,H2,14);
+  const B=S1.B, W2=400,H2=330, u=view(B[0],B[1],B[2],B[3],W2,H2,14);
   const ptsAll=S1.poly.xs.map((xx,i)=>S1.poly.F[i]);
   let w=`<polygon fill='#e0e7ff' stroke='#4f46e5' stroke-width='2' points='`+ptsAll.filter((p,i)=>i%2===0).map(p=>pt(u,p[0],p[1])).join(' ')+`'/>`;
   const tr=[]; for(let i=0;i<S1.cur.xs.length;i++){const xx=S1.cur.xs[i]; if(xx>=-3.6&&xx<=x) tr.push(S1.cur.F[i]);}
@@ -206,7 +215,7 @@ function render1(){
   S1.V.forEach((p,k)=>{const last=k===S1.V.length-1; w+=dot(u,p[0],p[1],5,last?'#6b7280':COL[k])+txt(u,p[0],p[1],'w'+(last?'n':SUB[k]),8,-8,last?'#6b7280':COL[k],14);});
   const Lw=0.14*Math.max(B[1]-B[0],B[3]-B[2]);
   w+=arrow(u,Fz[0],Fz[1],fp[2],Lw,'#16a34a')+dot(u,Fz[0],Fz[1],6,'#dc2626');
-  w+=txt(u,B[0],B[3],'w-plane (polygon P): red = image of the line, green = direction of F′(z)',2,12,'#6b7280',12);
+  w+=txt(u,B[0],B[3],'w-plane: red = image of the line, green = direction of F′(z)',2,12,'#6b7280',11);
   $('w1').innerHTML=svgWrap(W2,H2,w);
   /* panel */
   let t='<table><tr><th>prevertex</th><th>θ = arg(z − x)</th><th>α − 1</th><th>(α − 1)θ</th></tr>';
@@ -257,20 +266,20 @@ function render3(){
   const pr=PRESETS[S3.key], P=mkPoly(pr.alpha,pr.xs), R=S3.R, th=S3.th*PI/180;
   const zx=R*Math.cos(th), zy=R*Math.sin(th);
   const ux=-zx/(R*R), uy=zy/(R*R);
-  const W=520,H=300, v=view(-13,13,-1,13,W,H,8);
+  const W=400,H=260, v=view(-13,13,-1,13,W,H,8);
   let a=`<line x1='0' x2='`+W+`' y1='`+v.Y(0)+`' y2='`+v.Y(0)+`' stroke='#6b7280' stroke-width='2'/>`;
   const arc=[]; for(let i=0;i<=80;i++){const q=PI*i/80;arc.push([R*Math.cos(q),R*Math.sin(q)]);}
   a+=`<polygon fill='#fee2e2' opacity='.7' points='`+arc.map(q=>pt(v,q[0],q[1])).join(' ')+' '+pt(v,-13,0)+' '+pt(v,-13,13)+' '+pt(v,13,13)+' '+pt(v,13,0)+`'/>`;
   a+=polyline(v,arc,`stroke='#dc2626' stroke-width='2.5'`);
   P.xs.forEach((p,k)=>{a+=dot(v,p,0,5,COL[k])+txt(v,p,0,'x'+SUB[k],-4,-10,COL[k],12);});
-  a+=dot(v,zx,zy,7,'#2563eb')+txt(v,zx,zy,'z',9,-8,'#2563eb',14)+txt(v,-12.8,12.2,'z-plane: |z| > R (shaded) is the neighbourhood of ∞',0,0,'#6b7280',12);
+  a+=dot(v,zx,zy,7,'#2563eb')+txt(v,zx,zy,'z',9,-8,'#2563eb',14)+txt(v,-12.8,12.2,'z-plane: |z| > R (shaded) ≈ neighbourhood of ∞',0,0,'#6b7280',11);
   $('z3').innerHTML=svgWrap(W,H,a);
-  const W2=380,H2=300, u=view(-1.05,1.05,-0.1,1.05,W2,H2,10);
+  const W2=400,H2=260, u=view(-1.05,1.05,-0.1,1.05,W2,H2,10);
   let b=`<line x1='0' x2='`+W2+`' y1='`+u.Y(0)+`' y2='`+u.Y(0)+`' stroke='#6b7280' stroke-width='2'/>`;
   const r=1/R, ca=[[0,0]]; for(let i=0;i<=80;i++){const q=PI*i/80;ca.push([r*Math.cos(q),r*Math.sin(q)]);}
   b+=`<polygon fill='#fee2e2' opacity='.9' stroke='#dc2626' stroke-width='2' points='`+ca.map(q=>pt(u,q[0],q[1])).join(' ')+`'/>`;
   b+=dot(u,0,0,6,'#6b7280')+txt(u,0,0,'u = 0 (∞)',-30,18,'#6b7280',13)+dot(u,ux,uy,7,'#2563eb')+txt(u,ux,uy,'u',9,-8,'#2563eb',14);
-  b+=txt(u,-1.02,1.0,'u-plane: u = −1/z, still in the upper half-plane',0,0,'#6b7280',12);
+  b+=txt(u,-1.02,1.0,'u-plane: u = −1/z (still in ℍ)',0,0,'#6b7280',12);
   $('u3').innerHTML=svgWrap(W2,H2,b);
   const fp=fprime(P,zx,zy), mod=Math.exp(fp[3]), g=mod*Math.pow(R,1+P.an);
   $('p3').innerHTML='<table><tr><th>quantity</th><th>value</th></tr>'+
