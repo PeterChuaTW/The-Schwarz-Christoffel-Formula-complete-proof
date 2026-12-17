@@ -208,8 +208,8 @@ function render1(){
   /* w-plane */
   const B=S1.B, W2=400,H2=330, u=view(B[0],B[1],B[2],B[3],W2,H2,14);
   const ptsAll=S1.poly.xs.map((xx,i)=>S1.poly.F[i]);
-  let w=`<polygon fill='#e0e7ff' stroke='#4f46e5' stroke-width='2' points='`+ptsAll.filter((p,i)=>i%2===0).map(p=>pt(u,p[0],p[1])).join(' ')+`'/>`;
-  const tr=[]; for(let i=0;i<S1.cur.xs.length;i++){const xx=S1.cur.xs[i]; if(xx>=-3.6&&xx<=x) tr.push(S1.cur.F[i]);}
+  let w=`<polygon fill='#e0e7ff' stroke='#4f46e5' stroke-width='2' points='`+[[0,0]].concat(ptsAll.filter((p,i)=>i%2===0),[[0,0]]).map(p=>pt(u,p[0],p[1])).join(' ')+`'/>`;
+  const tr=[[0,0]]; for(let i=0;i<S1.cur.xs.length;i++){const xx=S1.cur.xs[i]; if(xx<=x) tr.push(S1.cur.F[i]);}
   const Fz=interpLine(S1.cur,x); tr.push(Fz);
   if(tr.length>1) w+=polyline(u,tr,`stroke='#dc2626' stroke-width='2.5'`);
   S1.V.forEach((p,k)=>{const last=k===S1.V.length-1; w+=dot(u,p[0],p[1],5,last?'#6b7280':COL[k])+txt(u,p[0],p[1],'w'+(last?'n':SUB[k]),8,-8,last?'#6b7280':COL[k],14);});
